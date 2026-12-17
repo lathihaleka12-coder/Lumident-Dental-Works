@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Management | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F4F0FA;
+            color: #302744;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR - SAME AS ADMIN DASHBOARD */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            min-height: 100vh;
+            background: #35245B;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* BRAND */
+
+        .brand {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            margin-bottom: 25px;
+        }
+
+        .brand h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .brand p {
+            color: #D9CCF2;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* MENU */
+
+        .menu-heading {
+            color: #BCA9DF;
+            font-size: 11px;
+            letter-spacing: 1.3px;
+            margin: 20px 12px 12px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            color: #E8E0F5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar nav a:hover {
+            background: rgba(255,255,255,0.10);
+            color: white;
+        }
+
+        .sidebar nav a.active {
+            background: #6741A5;
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 22px;
+            min-width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar nav a.logout {
+            color: #FFCACA !important;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            border-radius: 0;
+            padding-top: 18px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .patients-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .patients-header h1 {
+            color: #35245B;
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .patients-header p {
+            color: #81758F;
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        /* PATIENT SECTION */
+
+        .patient-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(48,32,95,0.06);
+            border: 1px solid #E9E1F3;
+        }
+
+        .patient-section h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+            color: #35245B;
+        }
+
+        /* PATIENT FORM */
+
+        .patient-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 20px;
+        }
+
+        .patient-form label {
+            font-weight: 600;
+            color: #51476E;
+            margin-bottom: -8px;
+            font-size: 14px;
+        }
+
+        .patient-form input,
+        .patient-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #DED8EF;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .patient-form input:focus,
+        .patient-form textarea:focus {
+            border-color: #7654D6;
+            box-shadow: 0 0 0 3px rgba(118,84,214,0.12);
+        }
+
+        .patient-form textarea {
+            min-height: 65px;
+            resize: vertical;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .patient-form button {
+            width: fit-content;
+            padding: 12px 24px;
+            background: #6741A5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .patient-form button:hover,
+        .search-btn:hover {
+            background: #503181;
+        }
+
+        /* SEARCH */
+
+        .patient-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .patient-search input {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px 16px;
+            border: 1px solid #DED8EF;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .patient-search input:focus {
+            border-color: #7654D6;
+            box-shadow: 0 0 0 3px rgba(118,84,214,0.10);
+        }
+
+        .search-btn {
+            padding: 12px 22px;
+            background: #6741A5;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .clear-btn {
+            padding: 12px 20px;
+            background: #EEE9FA;
+            color: #514076;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* PATIENT TABLE */
+
+        .patient-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .patient-table-wrapper table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .patient-table-wrapper th {
+            background: #F0ECFB;
+            color: #514076;
+            padding: 14px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .patient-table-wrapper td {
+            padding: 14px;
+            border-bottom: 1px solid #EEEAF5;
+            color: #514B63;
+            font-size: 14px;
+        }
+
+        .patient-table-wrapper tr:hover td {
+            background: #FAF9FF;
+        }
+
+        /* ACTION BUTTONS */
+
+        .edit-btn,
+        .delete-btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            background: #EEE9FA;
+            color: #6546BD;
+        }
+
+        .delete-btn {
+            background: #FFF0F0;
+            color: #D64545;
+        }
+
+        .patient-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .patient-actions form {
+            margin: 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+                padding: 25px 15px;
+            }
+
+            .main-content {
+                padding: 22px;
+            }
+
+            .sidebar nav a {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+
+        @media(max-width: 700px) {
+
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .menu-heading {
+                margin: 12px 10px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .sidebar nav a {
+                margin: 0;
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            .sidebar nav a.logout {
+                margin-top: 0;
+                border-top: none;
+                padding-top: 11px;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+        }
+
+        @media(max-width: 550px) {
+
+            .patient-form {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .patient-section {
+                padding: 17px;
+            }
+
+            .patients-header h1 {
+                font-size: 23px;
+            }
+        }
+
+        @media(max-width: 450px) {
+
+            .sidebar nav {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>🦷 Lumident</h2>
+            <p>Dental Works Management</p>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav>
+
+            <a href="/admin_dashboard">
+                <span class="menu-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="/patients"
+               class="{{ 'active' if request.path.startswith('/patients') or request.path.startswith('/edit_patient') else '' }}">
+                <span class="menu-icon">♙</span>
+                Patients
+            </a>
+
+            <a href="/dentists"
+               class="{{ 'active' if request.path.startswith('/dentists') or request.path.startswith('/edit_dentist') else '' }}">
+                <span class="menu-icon">⚕</span>
+                Dentists
+            </a>
+
+            <a href="/employees"
+               class="{{ 'active' if request.path.startswith('/employees') or request.path.startswith('/create_employee') else '' }}">
+                <span class="menu-icon">♙</span>
+                Employees
+            </a>
+
+            <a href="/admin_jobs"
+               class="{{ 'active' if request.path.startswith('/admin_jobs') else '' }}">
+                <span class="menu-icon">▤</span>
+                Job Management
+            </a>
+
+            <a href="/production"
+               class="{{ 'active' if request.path.startswith('/production') else '' }}">
+                <span class="menu-icon">⚙</span>
+                Production
+            </a>
+
+            <a href="/billing"
+               class="{{ 'active' if request.path.startswith('/billing') or request.path.startswith('/edit_bill') else '' }}">
+                <span class="menu-icon">₹</span>
+                Billing
+            </a>
+
+            <a href="/admin_profile"
+               class="{{ 'active' if request.path == '/admin_profile' else '' }}">
+                <span class="menu-icon">◉</span>
+                My Profile
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                <span class="menu-icon">⇥</span>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="patients-header">
+
+            <div>
+                <h1>Patient Management</h1>
+                <p>Manage and organize your patient records.</p>
+            </div>
+
+        </div>
+
+
+        <!-- ADD PATIENT -->
+
+        <section class="patient-section">
+
+            <h2>＋ Add New Patient</h2>
+
+            <form method="POST"
+                  action="/patients"
+                  class="patient-form">
+
+                <label>Patient Name</label>
+                <label>Phone Number</label>
+
+                <input type="text"
+                       name="name"
+                       placeholder="Enter patient name"
+                       required>
+
+                <input type="tel"
+                       name="phone"
+                       placeholder="Enter phone number"
+                       required>
+
+                <label class="full-width">Address</label>
+
+                <textarea name="address"
+                          class="full-width"
+                          placeholder="Enter patient address"
+                          required></textarea>
+
+                <button type="submit" class="full-width">
+                    Save Patient
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- PATIENT RECORDS -->
+
+        <section class="patient-section">
+
+            <h2>Patient Records</h2>
+
+            <form method="GET"
+                  action="/patients"
+                  class="patient-search">
+
+                <input type="text"
+                       name="q"
+                       value="{{ search_query }}"
+                       placeholder="⌕ Search by patient name or phone...">
+
+                <button type="submit" class="search-btn">
+                    Search
+                </button>
+
+                <a href="/patients" class="clear-btn">
+                    Clear
+                </a>
+
+            </form>
+
+
+            <!-- PATIENT TABLE -->
+
+            <div class="patient-table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for patient in patients %}
+
+                    <tr>
+
+                        <td>{{ patient[0] }}</td>
+                        <td>{{ patient[1] }}</td>
+                        <td>{{ patient[2] }}</td>
+                        <td>{{ patient[3] }}</td>
+
+                        <td>
+
+                            <div class="patient-actions">
+
+                                <a href="/edit_patient/{{ patient[0] }}"
+                                   class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="/delete_patient/{{ patient[0] }}"
+                                      onsubmit="return confirm('Are you sure you want to delete this patient?');">
+
+                                    <button type="submit"
+                                            class="delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" style="text-align:center;">
+                            No patients found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

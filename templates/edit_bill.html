@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Bill | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F3FF;
+            color: #30205F;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            min-height: 100vh;
+            background: #35245B;
+            padding: 30px 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #D0C3E8;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        .menu-heading {
+            color: #BCA9DF;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            text-decoration: none;
+            color: #E8E0F5;
+            padding: 14px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #6741A5;
+            color: white;
+        }
+
+        .sidebar nav a.logout {
+            color: #FFCACA;
+            margin-top: 20px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #35245B;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #81758F;
+            font-size: 14px;
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #E9E1F3;
+            box-shadow: 0 3px 12px rgba(48,32,95,0.06);
+            max-width: 900px;
+        }
+
+        .form-card h2 {
+            color: #35245B;
+            font-size: 19px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #493B60;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #DED5EB;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background: #FFFEFF;
+            color: #30205F;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #6741A5;
+            box-shadow: 0 0 0 3px rgba(103,65,165,0.10);
+        }
+
+        /* BUTTONS */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .update-btn {
+            padding: 13px 25px;
+            background: #6741A5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .update-btn:hover {
+            background: #503181;
+        }
+
+        .cancel-btn {
+            padding: 13px 20px;
+            background: #EEE9FA;
+            color: #6741A5;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .cancel-btn:hover {
+            background: #DDD2F5;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .sidebar nav {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 15px;
+            }
+
+            .form-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">🦷 Lumident</div>
+
+        <div class="subtitle">Dental Works Management</div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav>
+
+            <a href="/admin_dashboard">▦ Dashboard</a>
+
+            <a href="/patients">♙ Patients</a>
+
+            <a href="/dentists">♙ Dentists</a>
+
+            <a href="/employees">♙ Employees</a>
+
+            <a href="/admin_jobs">▤ Job Management</a>
+
+            <a href="/production">⚙ Production</a>
+
+            <a href="/billing" class="active">▣ Billing</a>
+
+            <a href="/admin_profile">◉ My Profile</a>
+
+            <a href="/logout" class="logout">⇥ Logout</a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="header">
+
+            <h1>Edit Bill</h1>
+
+            <p>Update billing and payment information below.</p>
+
+        </div>
+
+
+        <section class="form-card">
+
+            <h2>Billing Information</h2>
+
+            <form method="POST"
+                  action="{{ request.path }}">
+
+                <div class="form-group">
+
+                    <label for="job_id">Job ID</label>
+
+                    <input
+                        type="number"
+                        id="job_id"
+                        name="job_id"
+                        value="{{ bill[1] }}"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="patient_name">Patient Name</label>
+
+                    <input
+                        type="text"
+                        id="patient_name"
+                        name="patient_name"
+                        value="{{ bill[2] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="amount">Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        value="{{ bill[3] }}"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="bill_date">Bill Date</label>
+
+                    <input
+                        type="date"
+                        id="bill_date"
+                        name="bill_date"
+                        value="{{ bill[4] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="payment_method">Payment Method</label>
+
+                    <select id="payment_method" name="payment_method" required>
+
+                        <option value="Cash"
+                            {% if bill[5] == 'Cash' %}selected{% endif %}>
+                            Cash
+                        </option>
+
+                        <option value="UPI"
+                            {% if bill[5] == 'UPI' %}selected{% endif %}>
+                            UPI
+                        </option>
+
+                        <option value="Card"
+                            {% if bill[5] == 'Card' %}selected{% endif %}>
+                            Card
+                        </option>
+
+                        <option value="Bank Transfer"
+                            {% if bill[5] == 'Bank Transfer' %}selected{% endif %}>
+                            Bank Transfer
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="payment_status">Payment Status</label>
+
+                    <select id="payment_status" name="payment_status" required>
+
+                        <option value="Paid"
+                            {% if bill[6] == 'Paid' %}selected{% endif %}>
+                            Paid
+                        </option>
+
+                        <option value="Pending"
+                            {% if bill[6] == 'Pending' %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button type="submit" class="update-btn">
+                        Update Bill
+                    </button>
+
+                    <a href="/billing" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

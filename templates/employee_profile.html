@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F3FF;
+            color: #35245B;
+            padding: 40px;
+        }
+
+        .profile-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(53, 36, 91, 0.10);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #35245B;
+            text-align: center;
+        }
+
+        .profile-photo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-photo img,
+        .default-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #6741A5;
+        }
+
+        .default-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            background: #F5F3FF;
+            font-size: 55px;
+        }
+
+        .profile-item {
+            padding: 16px;
+            margin-bottom: 15px;
+            background: #F5F3FF;
+            border-radius: 8px;
+        }
+
+        .profile-item strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #6741A5;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 22px;
+            background: #6741A5;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .back-btn:hover {
+            background: #35245B;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <h2>My Profile</h2>
+
+    <!-- Employee Profile Photo -->
+    <div class="profile-photo">
+
+        {% if employee[4] %}
+            <img src="{{ url_for('static', filename=employee[4]) }}"
+                 alt="Employee Profile Photo">
+        {% else %}
+            <div class="default-avatar">👤</div>
+        {% endif %}
+
+    </div>
+
+    <div class="profile-item">
+        <strong>Employee ID</strong>
+        {{ employee[0] }}
+    </div>
+
+    <div class="profile-item">
+        <strong>Username</strong>
+        {{ employee[1] }}
+    </div>
+
+    <div class="profile-item">
+        <strong>Email</strong>
+        {{ employee[2] or 'Not Provided' }}
+    </div>
+
+    <div class="profile-item">
+        <strong>Role</strong>
+        {{ employee[3] }}
+    </div>
+
+    <a href="{{ url_for('employee_dashboard') }}" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

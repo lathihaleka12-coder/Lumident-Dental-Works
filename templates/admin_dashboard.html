@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F4F0FA;
+            color: #302744;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            min-height: 100vh;
+            background: #35245B;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* BRAND */
+
+        .brand {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            margin-bottom: 25px;
+        }
+
+        .brand h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .brand p {
+            color: #D9CCF2;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* MENU */
+
+        .menu-heading {
+            color: #BCA9DF;
+            font-size: 11px;
+            letter-spacing: 1.3px;
+            margin: 20px 12px 12px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            color: #E8E0F5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,0.10);
+            color: white;
+        }
+
+        .menu a.active {
+            background: #6741A5;
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 22px;
+            min-width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .menu a.logout {
+            color: #FFCACA;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            border-radius: 0;
+            padding-top: 18px;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            color: #35245B;
+        }
+
+        /* PROFILE DROPDOWN */
+
+        .profile-menu {
+            position: relative;
+        }
+
+        .profile-menu summary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            list-style: none;
+            background: white;
+            padding: 9px 14px;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            font-size: 14px;
+        }
+
+        .profile-menu summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .avatar {
+            width: 37px;
+            height: 37px;
+            background: #E9DFF8;
+            color: #6741A5;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            right: 0;
+            top: 55px;
+            width: 190px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            z-index: 100;
+        }
+
+        .profile-dropdown strong {
+            color: #35245B;
+        }
+
+        .profile-dropdown p {
+            color: #81758F;
+            font-size: 12px;
+            margin: 5px 0 12px;
+        }
+
+        .profile-dropdown hr {
+            border: none;
+            border-top: 1px solid #E9E1F3;
+            margin: 10px 0;
+        }
+
+        .profile-dropdown a {
+            display: block;
+            color: #302744;
+            text-decoration: none;
+            padding: 10px 5px;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+
+        .profile-dropdown a:hover {
+            color: #6741A5;
+            background: #F4F0FA;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            background: linear-gradient(120deg, #6741A5, #9472C8);
+            color: white;
+            padding: 27px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 17px;
+            color: #35245B;
+        }
+
+        /* DASHBOARD CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border: 1px solid #E9E1F3;
+        }
+
+        .card p {
+            color: #81758F;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 27px;
+            color: #6741A5;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            border: 1px solid #E9E1F3;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+
+        .panel p {
+            color: #81758F;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* QUICK ACCESS */
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .quick-btn {
+            display: block;
+            padding: 18px;
+            text-decoration: none;
+            border-radius: 9px;
+            color: white;
+            background: #6741A5;
+            transition: 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: #503181;
+            transform: translateY(-2px);
+        }
+
+        .quick-btn strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .quick-btn span {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .quick-btn.dark {
+            background: #35245B;
+        }
+
+        .quick-btn.dark:hover {
+            background: #493477;
+        }
+
+        /* NOTIFICATIONS */
+
+        .notice {
+            background: #F4F0FA;
+            border-left: 4px solid #6741A5;
+            padding: 13px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #493477;
+        }
+
+        .empty-notice {
+            color: #81758F;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+                padding: 25px 15px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+
+            .menu a {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                max-width: none;
+                min-width: 0;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .menu-heading {
+                margin: 12px 10px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .menu a {
+                margin: 0;
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            .menu a.logout {
+                margin-top: 0;
+                border-top: none;
+                padding-top: 11px;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .profile-menu {
+                align-self: flex-end;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .menu {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .welcome {
+                padding: 20px;
+            }
+
+            .welcome h2 {
+                font-size: 20px;
+            }
+
+            .card h2 {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>🦷 Lumident</h2>
+            <p>Dental Works Management</p>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="{{ 'active' if request.path == '/admin_dashboard' else '' }}">
+                <span class="menu-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('patients') }}"
+               class="{{ 'active' if request.path.startswith('/patients') or request.path.startswith('/edit_patient') else '' }}">
+                <span class="menu-icon">♙</span>
+                Patients
+            </a>
+
+            <a href="{{ url_for('dentists') }}"
+               class="{{ 'active' if request.path.startswith('/dentists') or request.path.startswith('/edit_dentist') else '' }}">
+                <span class="menu-icon">⚕</span>
+                Dentists
+            </a>
+
+            <a href="{{ url_for('employees') }}"
+               class="{{ 'active' if request.path.startswith('/employees') or request.path.startswith('/create_employee') else '' }}">
+                <span class="menu-icon">♙</span>
+                Employees
+            </a>
+
+            <a href="{{ url_for('admin_jobs') }}"
+               class="{{ 'active' if request.path.startswith('/admin_jobs') else '' }}">
+                <span class="menu-icon">▤</span>
+                Job Management
+            </a>
+
+            <a href="{{ url_for('admin_production') }}"
+               class="{{ 'active' if request.path.startswith('/admin_production') else '' }}">
+                <span class="menu-icon">⚙</span>
+                Production
+            </a>
+
+            <a href="{{ url_for('billing') }}"
+               class="{{ 'active' if request.path.startswith('/billing') or request.path.startswith('/edit_bill') else '' }}">
+                <span class="menu-icon">₹</span>
+                Billing
+            </a>
+
+            <a href="{{ url_for('admin_profile') }}"
+               class="{{ 'active' if request.path == '/admin_profile' else '' }}">
+                <span class="menu-icon">◉</span>
+                My Profile
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                <span class="menu-icon">⇥</span>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>Admin Dashboard</h1>
+
+            <details class="profile-menu">
+
+                <summary>
+
+                    <div class="avatar">
+                        {{ session.get('username', 'A')[0]|upper }}
+                    </div>
+
+                    <strong>
+                        {{ session.get('username', 'Admin') }}
+                    </strong>
+
+                    <span>⌄</span>
+
+                </summary>
+
+                <div class="profile-dropdown">
+
+                    <strong>
+                        {{ session.get('username', 'Admin') }}
+                    </strong>
+
+                    <p>Admin Account</p>
+
+                    <hr>
+
+                    <a href="{{ url_for('admin_profile') }}">
+                        👤 My Profile
+                    </a>
+
+                    <a href="{{ url_for('logout') }}">
+                        ↪ Logout
+                    </a>
+
+                </div>
+
+            </details>
+
+        </div>
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <h2>Welcome to Admin Dashboard</h2>
+
+            <p>
+                Manage patients, dentists, employees, billing and production activities.
+            </p>
+
+        </section>
+
+        <!-- BRANCH OVERVIEW -->
+
+        <h3 class="section-title">Branch Overview</h3>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total Employees</p>
+                <h2>{{ total_employees|default(0) }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Assigned Jobs</p>
+                <h2>{{ assigned_jobs|default(0) }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Pending Jobs</p>
+                <h2>{{ pending_jobs|default(0) }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Completed Jobs</p>
+                <h2>{{ completed_jobs|default(0) }}</h2>
+            </div>
+
+        </section>
+
+        <!-- QUICK ACCESS -->
+
+        <section class="panel">
+
+            <h3 class="section-title">Quick Access</h3>
+
+            <div class="quick-links">
+
+                <a href="{{ url_for('patients') }}" class="quick-btn">
+                    <strong>♙ Manage Patients</strong>
+                    <span>Add and manage patient details.</span>
+                </a>
+
+                <a href="{{ url_for('dentists') }}" class="quick-btn dark">
+                    <strong>⚕ Manage Dentists</strong>
+                    <span>Maintain dentist information.</span>
+                </a>
+
+                <a href="{{ url_for('employees') }}" class="quick-btn">
+                    <strong>♙ Manage Employees</strong>
+                    <span>Create and manage employee accounts.</span>
+                </a>
+
+                <a href="{{ url_for('admin_jobs') }}" class="quick-btn dark">
+                    <strong>▤ Job Management</strong>
+                    <span>Assign jobs to employees.</span>
+                </a>
+
+                <a href="{{ url_for('admin_production') }}" class="quick-btn">
+                    <strong>⚙ Production</strong>
+                    <span>Monitor production activities.</span>
+                </a>
+
+                <a href="{{ url_for('billing') }}" class="quick-btn dark">
+                    <strong>₹ Billing</strong>
+                    <span>Manage bills and payment records.</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ACCOUNT MANAGEMENT -->
+
+        <section class="panel">
+
+            <h3 class="section-title">Employee Account Management</h3>
+
+            <div class="quick-links">
+
+                <a href="{{ url_for('create_employee') }}" class="quick-btn">
+                    <strong>＋ Create Employee</strong>
+                    <span>Create a new employee login account.</span>
+                </a>
+
+                <a href="{{ url_for('employees') }}" class="quick-btn dark">
+                    <strong>♙ View Employees</strong>
+                    <span>View and manage existing employees.</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ADMIN RESPONSIBILITIES -->
+
+        <section class="panel">
+
+            <h3 class="section-title">Admin Responsibilities</h3>
+
+            <p>
+                • Manage patient and dentist information.<br>
+                • Create and manage employee accounts.<br>
+                • Assign production jobs to employees.<br>
+                • Monitor production stages and work progress.<br>
+                • Manage billing and payment records.<br>
+                • Monitor employee activities and job completion.
+            </p>
+
+        </section>
+
+        <!-- NOTIFICATIONS -->
+
+        <section class="panel">
+
+            <h3 class="section-title">Recent Notifications</h3>
+
+            {% if notifications %}
+
+                {% for notification in notifications %}
+
+                    <div class="notice">
+                        {{ notification }}
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-notice">
+                    No new notifications.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

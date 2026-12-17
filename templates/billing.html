@@ -1,0 +1,1290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Billing | Dental Factory Super Admin Panel</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F4F0FA !important;
+            color: #302744;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            min-height: 100vh;
+            background: #35245B;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ROLE BASED BRAND - SAME ALIGNMENT */
+
+        .brand {
+            width: 100%;
+            text-align: center;
+            padding: 20px 10px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            margin-bottom: 25px;
+            text-decoration: none !important;
+        }
+
+        .brand h2 {
+            color: #FFFFFF !important;
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0;
+            padding: 0;
+            border: none;
+            text-decoration: none !important;
+            line-height: 1.4;
+        }
+
+        .brand p {
+            color: #D9CCF2 !important;
+            font-size: 12px;
+            margin-top: 7px;
+            padding: 0;
+            border: none;
+            text-decoration: none !important;
+            letter-spacing: 0.3px;
+        }
+
+        /* SUPER ADMIN BRAND TEXT */
+
+        body.super-admin .brand h2 {
+            color: #FFFFFF !important;
+        }
+
+        body.super-admin .brand p {
+            color: #A9D9E9 !important;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+        }
+
+        .menu-heading {
+            color: #BCA9DF;
+            font-size: 11px;
+            letter-spacing: 1.3px;
+            margin: 20px 12px 12px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            color: #E8E0F5;
+            text-decoration: none !important;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar nav a:hover {
+            background: rgba(255,255,255,0.10);
+            color: white;
+        }
+
+        .sidebar nav a.active {
+            background: #6741A5;
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 22px;
+            min-width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar nav a.logout {
+            color: #FFCACA !important;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            border-radius: 0;
+            padding-top: 18px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .billing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .billing-header h1 {
+            color: #30205F !important;
+            margin-bottom: 7px;
+            font-size: 27px;
+        }
+
+        .billing-header p {
+            color: #77718B !important;
+            font-size: 14px;
+        }
+
+        .view-badge {
+            background: #EEE9FA !important;
+            color: #7654D6 !important;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* COMMON CARDS */
+
+        .section-card,
+        .chart-card,
+        .summary-card {
+            background: white !important;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(48,32,95,0.06);
+        }
+
+        .section-card {
+            padding: 22px;
+            margin-top: 25px;
+        }
+
+        .section-card h2 {
+            color: #30205F !important;
+            margin-bottom: 20px;
+            font-size: 19px;
+        }
+
+        /* ADD BILL FORM */
+
+        .bill-form-section {
+            background: white !important;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(48,32,95,0.06);
+        }
+
+        .bill-form-section h2 {
+            color: #30205F !important;
+            margin-bottom: 20px;
+            font-size: 19px;
+        }
+
+        .bill-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 20px;
+        }
+
+        .bill-form label {
+            color: #51476E !important;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .bill-form input,
+        .bill-form select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #DED8EF !important;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: white !important;
+            color: #30205F;
+        }
+
+        .bill-form input:focus,
+        .bill-form select:focus {
+            border-color: #7654D6 !important;
+            box-shadow: 0 0 0 3px rgba(118,84,214,0.10);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .main-content .primary-btn {
+            width: fit-content;
+            padding: 12px 24px;
+            background: #6741A5 !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .main-content .primary-btn:hover {
+            background: #503181 !important;
+        }
+
+        /* SUMMARY CARDS */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .summary-card {
+            padding: 23px;
+            border-left: 4px solid #A78BFA;
+        }
+
+        .summary-card h3 {
+            color: #77718B !important;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h2 {
+            color: #30205F !important;
+            font-size: 25px;
+        }
+
+        /* CHARTS */
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .chart-card {
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .chart-card h3 {
+            color: #30205F !important;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 270px;
+        }
+
+        /* SEARCH */
+
+        .billing-search {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .billing-search input {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px 15px;
+            border: 1px solid #DED8EF !important;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: white !important;
+        }
+
+        .billing-search input:focus {
+            border-color: #7654D6 !important;
+        }
+
+        .main-content .search-btn {
+            padding: 12px 22px;
+            background: #6741A5 !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .main-content .search-btn:hover {
+            background: #503181 !important;
+        }
+
+        .main-content .clear-btn {
+            padding: 12px 20px;
+            background: #EEE9FA !important;
+            color: #514076 !important;
+            border-radius: 8px;
+            text-decoration: none !important;
+            font-weight: 600;
+        }
+
+        .main-content .clear-btn:hover {
+            background: #DDD2F5 !important;
+        }
+
+        /* BILLING ACTIONS */
+
+        .billing-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        /* TABLE */
+
+        .billing-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+            border: 1px solid #E9E1F3;
+            border-radius: 8px;
+        }
+
+        .billing-table-wrapper table {
+            width: 100%;
+            min-width: 1000px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .billing-table-wrapper th {
+            background: #F0EAFB !important;
+            color: #514076 !important;
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: bold;
+            border-bottom: 1px solid #E4DCF2;
+        }
+
+        .billing-table-wrapper td {
+            padding: 15px;
+            border-bottom: 1px solid #EEEAF5 !important;
+            color: #514B63 !important;
+            font-size: 14px;
+            background: white;
+            vertical-align: middle;
+        }
+
+        .billing-table-wrapper tbody tr:nth-child(even) td {
+            background: #FCFAFF;
+        }
+
+        .billing-table-wrapper tbody tr:hover td {
+            background: #F5F0FF !important;
+        }
+
+        /* STATUS */
+
+        .status-paid {
+            display: inline-block;
+            background: #DCFCE7 !important;
+            color: #15803D !important;
+            padding: 7px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            display: inline-block;
+            background: #FEF3C7 !important;
+            color: #B45309 !important;
+            padding: 7px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ACTION BUTTONS */
+
+        .main-content .action-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .main-content .action-buttons form {
+            margin: 0;
+            display: inline-block;
+        }
+
+        .main-content .action-buttons .edit-btn,
+        .main-content .billing-actions .edit-btn {
+            display: inline-block;
+            padding: 10px 15px !important;
+            background: #6741A5 !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            border-radius: 7px;
+            text-decoration: none !important;
+            cursor: pointer;
+            font-size: 14px !important;
+            font-weight: 600;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        .main-content .action-buttons .edit-btn:hover,
+        .main-content .billing-actions .edit-btn:hover {
+            background: #503181 !important;
+            color: white !important;
+        }
+
+        .main-content .action-buttons .delete-btn {
+            display: inline-block;
+            padding: 10px 15px !important;
+            background: #DC3545 !important;
+            color: #FFFFFF !important;
+            border: none !important;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px !important;
+            font-weight: 600;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        .main-content .action-buttons .delete-btn:hover {
+            background: #B02A37 !important;
+            color: white !important;
+        }
+
+        /* SUPER ADMIN - OCEAN BLUE THEME */
+
+        body.super-admin {
+            background: #EAF6FA !important;
+            color: #193B50;
+        }
+
+        body.super-admin .sidebar {
+            background: #123B5D;
+        }
+
+        body.super-admin .brand h2 {
+            color: #FFFFFF !important;
+        }
+
+        body.super-admin .brand p {
+            color: #A9D9E9 !important;
+        }
+
+        body.super-admin .sidebar nav a {
+            color: #D7EAF1;
+        }
+
+        body.super-admin .sidebar nav a:hover {
+            background: rgba(85,180,212,0.15);
+            color: white;
+        }
+
+        body.super-admin .sidebar nav a.active {
+            background: #176B87;
+            color: white;
+        }
+
+        body.super-admin .menu-heading {
+            color: #A9D9E9;
+        }
+
+        body.super-admin .main-content {
+            background: #EAF6FA;
+        }
+
+        body.super-admin .billing-header h1,
+        body.super-admin .section-card h2,
+        body.super-admin .bill-form-section h2,
+        body.super-admin .chart-card h3,
+        body.super-admin .summary-card h2 {
+            color: #123B5D !important;
+        }
+
+        body.super-admin .billing-header p,
+        body.super-admin .summary-card h3 {
+            color: #78909F !important;
+        }
+
+        body.super-admin .view-badge {
+            background: #DCECF2 !important;
+            color: #176B87 !important;
+        }
+
+        body.super-admin .section-card,
+        body.super-admin .chart-card,
+        body.super-admin .summary-card,
+        body.super-admin .bill-form-section {
+            box-shadow: 0 3px 12px rgba(18,59,93,0.06);
+        }
+
+        body.super-admin .summary-card {
+            border-left-color: #55B4D4;
+        }
+
+        body.super-admin .bill-form label {
+            color: #193B50 !important;
+        }
+
+        body.super-admin .bill-form input,
+        body.super-admin .bill-form select,
+        body.super-admin .billing-search input {
+            border-color: #DCECF2 !important;
+            color: #193B50 !important;
+        }
+
+        body.super-admin .bill-form input:focus,
+        body.super-admin .bill-form select:focus,
+        body.super-admin .billing-search input:focus {
+            border-color: #55B4D4 !important;
+            box-shadow: 0 0 0 3px rgba(85,180,212,0.12);
+        }
+
+        body.super-admin .main-content .primary-btn,
+        body.super-admin .main-content .search-btn,
+        body.super-admin .main-content .action-buttons .edit-btn,
+        body.super-admin .main-content .billing-actions .edit-btn {
+            background: #176B87 !important;
+            color: white !important;
+        }
+
+        body.super-admin .main-content .primary-btn:hover,
+        body.super-admin .main-content .search-btn:hover,
+        body.super-admin .main-content .action-buttons .edit-btn:hover,
+        body.super-admin .main-content .billing-actions .edit-btn:hover {
+            background: #123B5D !important;
+            color: white !important;
+        }
+
+        body.super-admin .main-content .clear-btn {
+            background: #DCECF2 !important;
+            color: #176B87 !important;
+        }
+
+        body.super-admin .main-content .clear-btn:hover {
+            background: #C8E5EF !important;
+        }
+
+        body.super-admin .billing-table-wrapper {
+            border-color: #DCECF2;
+        }
+
+        body.super-admin .billing-table-wrapper th {
+            background: #EAF6FA !important;
+            color: #176B87 !important;
+            border-bottom-color: #DCECF2;
+        }
+
+        body.super-admin .billing-table-wrapper td {
+            border-bottom-color: #E8F1F5 !important;
+            color: #193B50 !important;
+        }
+
+        body.super-admin .billing-table-wrapper tbody tr:nth-child(even) td {
+            background: #F7FBFD;
+        }
+
+        body.super-admin .billing-table-wrapper tbody tr:hover td {
+            background: #EAF6FA !important;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+                padding: 25px 15px;
+            }
+
+            .main-content {
+                padding: 22px;
+            }
+
+            .sidebar nav a {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .menu-heading {
+                margin: 12px 10px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .sidebar nav a {
+                margin: 0;
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            .sidebar nav a.logout {
+                margin-top: 0;
+                border-top: none;
+                padding-top: 11px;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .bill-form {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .summary-card h2 {
+                font-size: 21px;
+            }
+
+            .chart-container {
+                height: 230px;
+            }
+
+            .section-card,
+            .bill-form-section {
+                padding: 17px;
+            }
+
+            .billing-header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body class="{{ 'super-admin' if session.get('role') == 'super_admin' else 'admin' }}">
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <!-- ROLE BASED BRAND -->
+
+        <div class="brand">
+
+            {% if session.get('role') == 'super_admin' %}
+
+                <h2>🦷 Dental Factory</h2>
+                <p>SUPER ADMIN PANEL</p>
+
+            {% elif session.get('role') == 'admin' %}
+
+                <h2>🦷 Lumident</h2>
+                <p>Dental Works Management</p>
+
+            {% endif %}
+
+        </div>
+
+        <nav>
+
+            {% if session.get('role') == 'super_admin' %}
+
+                <a href="/">
+                    <span class="menu-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="/job_tracking">
+                    <span class="menu-icon">☷</span>
+                    Job Tracking
+                </a>
+
+                <a href="/billing" class="active">
+                    <span class="menu-icon">₹</span>
+                    Billing
+                </a>
+
+                <a href="/reports">
+                    <span class="menu-icon">▤</span>
+                    Reports
+                </a>
+
+                <a href="/settings">
+                    <span class="menu-icon">⚙</span>
+                    Settings
+                </a>
+
+            {% elif session.get('role') == 'admin' %}
+
+                <a href="/admin_dashboard">
+                    <span class="menu-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="/patients">
+                    <span class="menu-icon">♙</span>
+                    Patients
+                </a>
+
+                <a href="/dentists">
+                    <span class="menu-icon">⚕</span>
+                    Dentists
+                </a>
+
+                <a href="/employees">
+                    <span class="menu-icon">♙</span>
+                    Employees
+                </a>
+
+                <a href="/admin_jobs">
+                    <span class="menu-icon">☷</span>
+                    Job Management
+                </a>
+
+                <a href="/production">
+                    <span class="menu-icon">⚙</span>
+                    Production
+                </a>
+
+                <a href="/billing" class="active">
+                    <span class="menu-icon">₹</span>
+                    Billing
+                </a>
+
+                <a href="/admin_profile">
+                    <span class="menu-icon">◉</span>
+                    My Profile
+                </a>
+
+            {% endif %}
+
+            <a href="/logout" class="logout">
+                <span class="menu-icon">↪</span>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="billing-header">
+
+            <div>
+                <h1>Billing Dashboard</h1>
+                <p>Financial overview and payment monitoring.</p>
+            </div>
+
+            {% if session.get('role') == 'super_admin' %}
+                <span class="view-badge">VIEW ONLY</span>
+            {% elif session.get('role') == 'admin' %}
+                <span class="view-badge">ADMIN ACCESS</span>
+            {% endif %}
+
+        </div>
+
+
+        <!-- ADMIN ADD BILL FORM -->
+
+        {% if session.get('role') == 'admin' %}
+
+        <section class="bill-form-section">
+
+            <h2>＋ Add New Bill</h2>
+
+            <form method="POST" action="/billing" class="bill-form">
+
+                <label for="job_id">Job ID</label>
+                <label for="patient_name">Patient Name</label>
+
+                <input
+                    type="number"
+                    id="job_id"
+                    name="job_id"
+                    placeholder="Enter Job ID"
+                    min="1"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="patient_name"
+                    name="patient_name"
+                    placeholder="Enter patient name"
+                    required
+                >
+
+                <label for="amount">Amount (₹)</label>
+                <label for="bill_date">Bill Date</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    placeholder="Enter amount"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="date"
+                    id="bill_date"
+                    name="bill_date"
+                    required
+                >
+
+                <label for="payment_method">Payment Method</label>
+                <label for="payment_status">Payment Status</label>
+
+                <select id="payment_method" name="payment_method" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+
+                <select id="payment_status" name="payment_status" required>
+                    <option value="">Select Payment Status</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                </select>
+
+                <button type="submit" class="primary-btn full-width">
+                    Save Bill
+                </button>
+
+            </form>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <h3>Total Bills</h3>
+                <h2>{{ total_bills }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Paid Revenue</h3>
+                <h2>₹{{ "%.2f"|format(total_revenue) }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending Amount</h3>
+                <h2>₹{{ "%.2f"|format(pending_amount) }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Paid Bills</h3>
+                <h2>{{ paid_count }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending Bills</h3>
+                <h2>{{ pending_count }}</h2>
+            </div>
+
+        </div>
+
+
+        <!-- CHARTS -->
+
+        <div class="charts-grid">
+
+            <div class="chart-card">
+                <h3>Payment Status</h3>
+                <div class="chart-container">
+                    <canvas id="paymentChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Monthly Revenue</h3>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Payment Method</h3>
+                <div class="chart-container">
+                    <canvas id="methodChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- BILLING RECORDS -->
+
+        <section class="section-card">
+
+            <h2>Billing Records</h2>
+
+            <div class="billing-actions">
+
+                {% if session.get('role') == 'admin' or session.get('role') == 'super_admin' %}
+
+                    <a
+                        href="{{ url_for('export_billing') }}"
+                        class="edit-btn"
+                    >
+                        Download Excel
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <form
+                method="GET"
+                action="/billing"
+                class="billing-search"
+            >
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search Job ID, patient, payment method or status"
+                    value="{{ search_query }}"
+                >
+
+                <button type="submit" class="search-btn">
+                    Search
+                </button>
+
+                <a href="/billing" class="clear-btn">
+                    Clear
+                </a>
+
+            </form>
+
+
+            <!-- BILLING TABLE -->
+
+            <div class="billing-table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Job ID</th>
+                            <th>Patient Name</th>
+                            <th>Amount</th>
+                            <th>Bill Date</th>
+                            <th>Payment Method</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for bill in bills %}
+
+                    <tr>
+
+                        <td>{{ bill[0] }}</td>
+                        <td>{{ bill[1] }}</td>
+                        <td>{{ bill[2] }}</td>
+                        <td>₹{{ "%.2f"|format(bill[3]) }}</td>
+                        <td>{{ bill[4] }}</td>
+                        <td>{{ bill[5] }}</td>
+
+                        <td>
+                            {% if bill[6] == 'Paid' %}
+                                <span class="status-paid">Paid</span>
+                            {% else %}
+                                <span class="status-pending">Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                {% if session.get('role') == 'admin' %}
+
+                                    <a
+                                        href="/edit_bill/{{ bill[0] }}"
+                                        class="edit-btn"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        action="/delete_bill/{{ bill[0] }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this bill?');"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="delete-btn"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                                <a
+                                    href="{{ url_for('download_invoice', id=bill[0]) }}"
+                                    class="edit-btn"
+                                >
+                                    PDF Invoice
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding:25px;">
+                            No billing records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- CHART DATA -->
+
+<script type="application/json" id="billing-data">
+{
+    "paidCount": {{ paid_count | tojson }},
+    "pendingCount": {{ pending_count | tojson }},
+    "monthlyLabels": {{ monthly_labels | tojson }},
+    "monthlyRevenue": {{ monthly_revenue | tojson }},
+    "methodLabels": {{ method_labels | tojson }},
+    "methodCounts": {{ method_counts | tojson }}
+}
+</script>
+
+
+<!-- CHART JAVASCRIPT -->
+
+<script>
+
+    const chartElement = document.getElementById("billing-data");
+    const chartData = JSON.parse(chartElement.textContent);
+
+    const paidCount = chartData.paidCount;
+    const pendingCount = chartData.pendingCount;
+
+    const monthlyLabels = chartData.monthlyLabels;
+    const monthlyRevenue = chartData.monthlyRevenue;
+
+    const methodLabels = chartData.methodLabels;
+    const methodCounts = chartData.methodCounts;
+
+    // ROLE BASED CHART COLORS
+
+    const isSuperAdmin = document.body.classList.contains("super-admin");
+
+    const primaryChartColor = isSuperAdmin ? "#176B87" : "#7654D6";
+    const secondaryChartColor = isSuperAdmin ? "#55B4D4" : "#A78BFA";
+
+
+    // PAYMENT STATUS CHART
+
+    new Chart(document.getElementById("paymentChart"), {
+
+        type: "doughnut",
+
+        data: {
+            labels: ["Paid", "Pending"],
+
+            datasets: [{
+                data: [paidCount, pendingCount],
+                backgroundColor: [primaryChartColor, "#F4B942"],
+                borderWidth: 0
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+
+    });
+
+
+    // MONTHLY REVENUE CHART
+
+    new Chart(document.getElementById("revenueChart"), {
+
+        type: "bar",
+
+        data: {
+            labels: monthlyLabels,
+
+            datasets: [{
+                label: "Paid Revenue (₹)",
+                data: monthlyRevenue,
+                backgroundColor: primaryChartColor,
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+
+    });
+
+
+    // PAYMENT METHOD CHART
+
+    new Chart(document.getElementById("methodChart"), {
+
+        type: "bar",
+
+        data: {
+            labels: methodLabels,
+
+            datasets: [{
+                label: "Number of Bills",
+                data: methodCounts,
+                backgroundColor: secondaryChartColor,
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

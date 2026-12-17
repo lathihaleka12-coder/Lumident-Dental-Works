@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Super Admin</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        :root {
+            --ocean-dark: #123B5D;
+            --ocean: #176B87;
+            --sky: #55B4D4;
+            --sky-light: #EAF6FA;
+            --text-dark: #193B50;
+            --text-muted: #78909F;
+            --border: #DCECF2;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--sky-light);
+            color: var(--text-dark);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            background: var(--ocean-dark);
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .sidebar h2 {
+            color: white;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .sidebar .subtitle {
+            color: #A9D9E9;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            color: #D7EAF1;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar nav a:hover {
+            background: rgba(85, 180, 212, 0.15);
+            color: white;
+        }
+
+        .sidebar nav a.active {
+            background: var(--ocean);
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 22px;
+            min-width: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: var(--ocean-dark);
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .view-badge {
+            background: #D9F0F8;
+            color: var(--ocean);
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .report-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(18,59,93,0.05);
+        }
+
+        .report-card h2 {
+            color: var(--ocean-dark);
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 350px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--sky-light);
+            color: var(--ocean-dark);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text-dark);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        @media(max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2>🦷 Dental Factory</h2>
+        <p class="subtitle">SUPER ADMIN PANEL</p>
+
+        <nav>
+
+            <a href="/">
+                <span class="menu-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="/job_tracking">
+                <span class="menu-icon">☷</span>
+                Job Tracking
+            </a>
+
+            <a href="/billing">
+                <span class="menu-icon">₹</span>
+                Billing
+            </a>
+
+            <a href="/reports" class="active">
+                <span class="menu-icon">▤</span>
+                Reports
+            </a>
+
+            <a href="/settings">
+                <span class="menu-icon">⚙</span>
+                Settings
+            </a>
+
+            <a href="/logout">
+                <span class="menu-icon">↪</span>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <div>
+                <h1>Reports</h1>
+                <p>Overall Factory Management Reports</p>
+            </div>
+
+            <span class="view-badge">VIEW ONLY ACCESS</span>
+
+        </div>
+
+
+        <!-- MANAGEMENT SUMMARY -->
+
+        <div class="report-card">
+
+            <h2>Management Summary</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <tr>
+                        <th>Category</th>
+                        <th>Total</th>
+                    </tr>
+
+                    <tr>
+                        <td>Total Jobs</td>
+                        <td>{{ total_jobs }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Total Productions</td>
+                        <td>{{ total_productions }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Total Bills</td>
+                        <td>{{ total_bills }}</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- BILLING SUMMARY -->
+
+        <div class="report-card">
+
+            <h2>Billing Summary</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <tr>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+
+                    <tr>
+                        <td>Total Revenue</td>
+                        <td>₹ {{ total_revenue }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Pending Amount</td>
+                        <td>₹ {{ pending_amount }}</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- JOB STATUS SUMMARY -->
+
+        <div class="report-card">
+
+            <h2>Job Status Summary</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <tr>
+                        <th>Job Status</th>
+                        <th>Count</th>
+                    </tr>
+
+                    {% for status, count in job_status %}
+
+                    <tr>
+                        <td>{{ status }}</td>
+                        <td>{{ count }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="2" style="text-align:center;">
+                            No job status records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTION STAGE SUMMARY -->
+
+        <div class="report-card">
+
+            <h2>Production Stage Summary</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <tr>
+                        <th>Production Stage</th>
+                        <th>Count</th>
+                    </tr>
+
+                    {% for stage, count in production_stages %}
+
+                    <tr>
+                        <td>{{ stage }}</td>
+                        <td>{{ count }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="2" style="text-align:center;">
+                            No production records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

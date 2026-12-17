@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Production | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* ADMIN PURPLE THEME */
+        body.admin {
+            background: #F5F3FF;
+            color: #30205F;
+        }
+
+        body.admin .sidebar {
+            background: #35245B;
+        }
+
+        body.admin .sidebar a {
+            color: #E8E0F5;
+        }
+
+        body.admin .sidebar a.active,
+        body.admin .sidebar a:hover {
+            background: #6741A5;
+        }
+
+        body.admin .save-btn {
+            background: #6741A5;
+        }
+
+        /* EMPLOYEE GREEN THEME */
+        body.employee {
+            background: #EAF7F0;
+            color: #244638;
+        }
+
+        body.employee .sidebar {
+            background: #174D3A;
+        }
+
+        body.employee .sidebar a {
+            color: #E0F1E7;
+        }
+
+        body.employee .sidebar a.active,
+        body.employee .sidebar a:hover {
+            background: #218C68;
+        }
+
+        body.employee .save-btn {
+            background: #218C68;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            margin-bottom: 35px;
+            opacity: 0.8;
+        }
+
+        .menu-heading {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .main-content h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .form-card {
+            background: white;
+            max-width: 650px;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D5DCE5;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:disabled {
+            background: #F1F5F9;
+            color: #64748B;
+        }
+
+        .save-btn {
+            border: none;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .cancel-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #64748B;
+            margin-left: 15px;
+            font-size: 14px;
+        }
+
+        .info {
+            background: #F0F9FF;
+            color: #245B7A;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 750px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main-content {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body class="{{ 'admin' if session.get('role') == 'admin' else 'employee' }}">
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>🦷 Lumident</h2>
+        <p class="subtitle">Dental Works Management</p>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+
+            {% if session.get('role') == 'admin' %}
+
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('patients') }}">Patients</a>
+                <a href="{{ url_for('dentists') }}">Dentists</a>
+                <a href="{{ url_for('employees') }}">Employees</a>
+                <a href="{{ url_for('admin_jobs') }}">Job Management</a>
+                <a href="{{ url_for('production') }}" class="active">Production</a>
+                <a href="{{ url_for('billing') }}">Billing</a>
+                <a href="{{ url_for('admin_profile') }}">My Profile</a>
+
+            {% else %}
+
+                <a href="{{ url_for('employee_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('employee_jobs') }}" class="active">My Assigned Jobs</a>
+
+            {% endif %}
+
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Edit Production Details</h1>
+
+        <p class="description">
+            Update the production information and track work progress.
+        </p>
+
+        <div class="form-card">
+
+            {% if session.get('role') == 'admin' %}
+
+                <div class="info">
+                    Admin can edit all production details.
+                </div>
+
+                <form method="POST">
+
+                    <div class="form-group">
+                        <label>Job ID</label>
+                        <input type="number" value="{{ item[1] }}" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Technician Name</label>
+                        <input type="text" name="technician"
+                               value="{{ item[2] }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Production Stage</label>
+                        <select name="stage" required>
+                            {% for stage_name in [
+                                'Designing',
+                                'Manufacturing',
+                                'Finishing',
+                                'Quality Checking',
+                                'Ready for Delivery'
+                            ] %}
+                                <option value="{{ stage_name }}"
+                                    {% if item[3] == stage_name %}selected{% endif %}>
+                                    {{ stage_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" name="start_date"
+                               value="{{ item[4] }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Production Status</label>
+                        <select name="status" required>
+                            {% for status_name in ['Pending', 'In Progress', 'Completed'] %}
+                                <option value="{{ status_name }}"
+                                    {% if item[5] == status_name %}selected{% endif %}>
+                                    {{ status_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Update Production
+                    </button>
+
+                    <a href="{{ url_for('production') }}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </form>
+
+            {% else %}
+
+                <div class="info">
+                    Update the status of your assigned production stage.
+                    Technician and stage details are managed by Admin.
+                </div>
+
+                <form method="POST">
+
+                    <div class="form-group">
+                        <label>Job ID</label>
+                        <input type="text" value="{{ item[1] }}" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Technician Name</label>
+                        <input type="text" value="{{ item[2] }}" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Production Stage</label>
+                        <input type="text" value="{{ item[3] }}" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="text" value="{{ item[4] }}" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Update Stage Status</label>
+                        <select name="status" required>
+                            {% for status_name in ['Pending', 'In Progress', 'Completed'] %}
+                                <option value="{{ status_name }}"
+                                    {% if item[5] == status_name %}selected{% endif %}>
+                                    {{ status_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Update Stage Status
+                    </button>
+
+                    <a href="{{ url_for('employee_jobs') }}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

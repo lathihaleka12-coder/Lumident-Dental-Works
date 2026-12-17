@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Job</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>🦷 Dental Factory</h2>
+        <p class="subtitle">Management System</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/patients">Patients</a>
+            <a href="/dentists">Dentists</a>
+            <a href="/job_tracking" class="active">Job Tracking</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <h1>Edit Job Details</h1>
+
+        <form method="POST" class="patient-form">
+
+            <label>Patient Name</label>
+            <input type="text" name="patient_name"
+                   value="{{ job[1] }}" required>
+
+            <label>Dentist Name</label>
+            <input type="text" name="dentist_name"
+                   value="{{ job[2] }}" required>
+
+            <label>Job Type</label>
+            <select name="job_type" required>
+                <option value="Crown" {% if job[3] == 'Crown' %}selected{% endif %}>Crown</option>
+                <option value="Bridge" {% if job[3] == 'Bridge' %}selected{% endif %}>Bridge</option>
+                <option value="Denture" {% if job[3] == 'Denture' %}selected{% endif %}>Denture</option>
+                <option value="Implant" {% if job[3] == 'Implant' %}selected{% endif %}>Implant</option>
+                <option value="Orthodontic" {% if job[3] == 'Orthodontic' %}selected{% endif %}>Orthodontic</option>
+            </select>
+
+            <label>Order Date</label>
+            <input type="date" name="order_date"
+                   value="{{ job[4] }}" required>
+
+            <label>Due Date</label>
+            <input type="date" name="due_date"
+                   value="{{ job[5] }}" required>
+
+            <label>Job Status</label>
+            <select name="status" required>
+                <option value="Pending" {% if job[6] == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="In Progress" {% if job[6] == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Completed" {% if job[6] == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+
+            <button type="submit">Update Job</button>
+
+            <a href="/job_tracking">Cancel</a>
+
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+</html>

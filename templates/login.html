@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: #F4F5F9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #FFFFFF;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(24, 35, 65, 0.10);
+        }
+
+        /* LEFT SECTION */
+
+        .brand-section {
+            background: linear-gradient(145deg, #252044, #493477);
+            color: white;
+            padding: 65px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            right: -150px;
+            top: -100px;
+        }
+
+        .brand-section::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            left: -140px;
+            bottom: -100px;
+        }
+
+        .brand-logo {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .brand-logo h1 {
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-logo p {
+            font-size: 12px;
+            color: #D8D0E8;
+            letter-spacing: 2px;
+            margin-top: 7px;
+            text-transform: uppercase;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+            margin: 55px 0;
+        }
+
+        .brand-content h2 {
+            font-size: 34px;
+            line-height: 1.35;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .brand-content p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #DED8EB;
+            max-width: 350px;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            font-size: 12px;
+            color: #C7BEDB;
+        }
+
+        /* RIGHT SECTION */
+
+        .login-section {
+            padding: 75px 65px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-heading {
+            margin-bottom: 35px;
+        }
+
+        .login-heading .welcome {
+            color: #7655A8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .login-heading h2 {
+            color: #252044;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .login-heading p {
+            color: #858494;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #343047;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            border: 1px solid #E1DFE9;
+            border-radius: 8px;
+            background: #FAFAFC;
+            color: #252044;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #7655A8;
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(118,85,168,0.10);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #AAA8B5;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #7655A8;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 8px;
+            background: #493477;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .login-btn:hover {
+            background: #35245B;
+            box-shadow: 0 7px 18px rgba(73,52,119,0.22);
+            transform: translateY(-1px);
+        }
+
+        .error-message {
+            background: #FFF0F0;
+            color: #C03939;
+            border: 1px solid #F5D1D1;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #9997A5;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .main-container {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-section {
+                padding: 30px;
+                min-height: 220px;
+            }
+
+            .brand-content {
+                margin: 25px 0;
+            }
+
+            .brand-content h2 {
+                font-size: 24px;
+            }
+
+            .brand-footer {
+                display: none;
+            }
+
+            .login-section {
+                padding: 45px 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-section {
+                padding: 35px 25px;
+            }
+
+            .brand-section {
+                padding: 28px 25px;
+            }
+
+            .login-heading h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- LEFT BRAND SECTION -->
+
+        <div class="brand-section">
+
+            <div class="brand-logo">
+
+                <div class="logo-icon">✦</div>
+
+                <h1>Lumident</h1>
+
+                <p>Dental Works</p>
+
+            </div>
+
+            <div class="brand-content">
+
+                <h2>Precision.<br>Quality.<br>Excellence.</h2>
+
+                <p>
+                    A centralized dental production management
+                    platform designed to streamline operations,
+                    monitor workflow and maintain quality at every stage.
+                </p>
+
+            </div>
+
+            <div class="brand-footer">
+                © 2026 Lumident Dental Works. All rights reserved.
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+
+        <div class="login-section">
+
+            <div class="login-heading">
+
+                <div class="welcome">Welcome Back</div>
+
+                <h2>Sign In</h2>
+
+                <p>Enter your credentials to access your account.</p>
+
+            </div>
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="form-group">
+
+                    <label for="username">Username</label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-btn">
+                    SIGN IN
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                Secure Login Portal | Lumident Dental Works
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const button = document.querySelector(".show-password");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                button.textContent = "Hide";
+
+            } else {
+
+                password.type = "password";
+                button.textContent = "Show";
+
+            }
+
+        }
+    </script>
+
+</body>
+</html>

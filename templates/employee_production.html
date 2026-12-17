@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Production | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F4F0FA;
+            color: #35245B;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            background: #35245B;
+            padding: 28px 18px;
+            color: white;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #E9E0F7;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #6741A5;
+            color: white;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            color: #6741A5;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+            color: #75678D;
+            line-height: 1.6;
+        }
+
+        .flash {
+            padding: 14px;
+            background: #FDECEC;
+            color: #A52B2B;
+            border-radius: 9px;
+            margin-bottom: 18px;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(53, 36, 91, 0.07);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .job-header h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .job-info {
+            color: #766B88;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .progress-text {
+            color: #6741A5;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 9px;
+            background: #EAE4F3;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0 25px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #6741A5;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        .stage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .stage {
+            border: 1px solid #E6DFF0;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stage.completed {
+            background: #F0F8F2;
+            border-color: #B7DCC0;
+        }
+
+        .stage.active {
+            background: #F5F0FC;
+            border: 2px solid #6741A5;
+        }
+
+        .stage.locked {
+            background: #F8F7FA;
+            opacity: 0.65;
+        }
+
+        .stage-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .stage-number {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: #E6DFF0;
+            color: #6741A5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .completed .stage-number {
+            background: #D7EDDC;
+            color: #26733B;
+        }
+
+        .active .stage-number {
+            background: #6741A5;
+            color: white;
+        }
+
+        .stage-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stage-status {
+            font-size: 13px;
+            color: #827591;
+        }
+
+        .stage-right {
+            text-align: right;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #ECE7F4;
+            color: #6741A5;
+        }
+
+        .completed .status-badge {
+            background: #D7EDDC;
+            color: #26733B;
+        }
+
+        .active .status-badge {
+            background: #6741A5;
+            color: white;
+        }
+
+        .locked .status-badge {
+            background: #E9E7EC;
+            color: #777;
+        }
+
+        .complete-btn {
+            border: none;
+            background: #6741A5;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .complete-btn:hover {
+            background: #35245B;
+        }
+
+        .proof-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border: 1px dashed #A58BC8;
+            border-radius: 10px;
+            text-align: left;
+            min-width: 240px;
+        }
+
+        .proof-box label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .proof-box input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #D8CDE8;
+            border-radius: 7px;
+            margin-bottom: 12px;
+        }
+
+        .proof-note {
+            color: #75678D;
+            font-size: 13px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .proof-link {
+            display: inline-block;
+            color: #6741A5;
+            font-weight: bold;
+            margin-top: 8px;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 14px;
+            color: #75678D;
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                padding: 20px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout {
+                position: static;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .stage {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stage-right {
+                text-align: left;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        Lumident Dental Works
+    </div>
+
+    <a href="{{ url_for('employee_dashboard') }}">
+        Dashboard
+    </a>
+
+    <a href="{{ url_for('employee_jobs') }}">
+        My Assigned Jobs
+    </a>
+
+    <a href="{{ url_for('employee_production') }}" class="active">
+        Production
+    </a>
+
+    <a href="{{ url_for('employee_profile') }}">
+        My Profile
+    </a>
+
+    <a href="{{ url_for('logout') }}" class="logout">
+        Logout
+    </a>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+
+        <h1>Production Management</h1>
+
+        <div class="welcome">
+            {{ session.get('username', 'Employee') }}
+        </div>
+
+    </div>
+
+    <p class="intro">
+        Track your assigned dental jobs and complete each production
+        stage in the correct order. Final proof photo is required
+        only at the Ready for Delivery stage.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if production_jobs %}
+
+        {% for item in production_jobs %}
+
+            {% set job = item.job %}
+
+            <section class="job-card">
+
+                <div class="job-header">
+
+                    <div>
+
+                        <h2>
+                            Job #{{ job[0] }} - {{ job[1] }}
+                        </h2>
+
+                        <div class="job-info">
+                            Dentist: {{ job[2] }}<br>
+                            Job Type: {{ job[3] }}<br>
+                            Due Date: {{ job[4] }}
+                        </div>
+
+                    </div>
+
+                    <div class="progress-text">
+                        {{ item.completed_count }}/5 Stages Completed
+                    </div>
+
+                </div>
+
+                <div class="progress-bar">
+
+                   <div class="progress-fill"
+     data-progress="{{ item.progress }}">
+</div>
+
+                </div>
+
+                <div class="stage-list">
+
+                    {% for stage in item.stages %}
+
+                        {% set stage_name = stage[3] %}
+                        {% set stage_status = stage[5]|default('Pending', true)|trim %}
+                        {% set stage_index = loop.index0 %}
+
+                        {% set ns = namespace(previous_done=true) %}
+
+                        {% for previous in item.stages %}
+
+                            {% if loop.index0 < stage_index
+                                  and (previous[5]|default('Pending', true)|trim|lower) != 'completed' %}
+                                {% set ns.previous_done = false %}
+                            {% endif %}
+
+                        {% endfor %}
+
+                        {% set is_completed = stage_status|lower == 'completed' %}
+
+                        {% set is_active =
+                            not is_completed
+                            and ns.previous_done
+                        %}
+
+                        <div class="stage
+                            {% if is_completed %}completed
+                            {% elif is_active %}active
+                            {% else %}locked{% endif %}">
+
+                            <div class="stage-left">
+
+                                <div class="stage-number">
+
+                                    {% if is_completed %}
+                                        &#10003;
+                                    {% else %}
+                                        {{ stage_index + 1 }}
+                                    {% endif %}
+
+                                </div>
+
+                                <div>
+
+                                    <div class="stage-name">
+                                        {{ stage_name }}
+                                    </div>
+
+                                    <div class="stage-status">
+
+                                        {% if is_completed %}
+                                            Stage successfully completed
+
+                                        {% elif is_active %}
+                                            Your current active stage
+
+                                        {% else %}
+                                            Complete previous stage to unlock
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="stage-right">
+
+                                {% if is_completed %}
+
+                                    <span class="status-badge">
+                                        Completed
+                                    </span>
+
+                                    {% if stage_index == 4 and stage[6] %}
+
+                                        <br>
+
+                                        <a
+                                            class="proof-link"
+                                            href="{{ url_for('static', filename=stage[6]) }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer">
+                                            View Final Proof Photo
+                                        </a>
+
+                                    {% endif %}
+
+                                {% elif is_active %}
+
+                                    <span class="status-badge">
+                                        In Progress
+                                    </span>
+
+                                    {% if stage_index == 4 %}
+
+                                        <form
+                                            action="{{ url_for('complete_production_stage', production_id=stage[0]) }}"
+                                            method="POST"
+                                            enctype="multipart/form-data"
+                                            class="proof-box">
+
+                                            <label>
+                                                Upload Final Proof Photo
+                                            </label>
+
+                                            <p class="proof-note">
+                                                Final production photo is compulsory
+                                                before completing this stage.
+                                            </p>
+
+                                            <input
+                                                type="file"
+                                                name="proof_photo"
+                                                accept=".png,.jpg,.jpeg,.webp"
+                                                required>
+
+                                            <button
+                                                type="submit"
+                                                class="complete-btn">
+                                                Complete Stage
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <form
+                                            action="{{ url_for('complete_production_stage', production_id=stage[0]) }}"
+                                            method="POST">
+
+                                            <button
+                                                type="submit"
+                                                class="complete-btn">
+                                                Complete Stage
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                {% else %}
+
+                                    <span class="status-badge">
+                                        Locked
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>No Assigned Jobs</h2>
+
+            <p>
+                Your assigned production jobs will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

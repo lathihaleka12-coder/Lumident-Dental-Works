@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracking | Super Admin</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        :root {
+            --ocean-dark: #123B5D;
+            --ocean: #176B87;
+            --sky: #55B4D4;
+            --sky-light: #EAF6FA;
+            --text-dark: #193B50;
+            --text-muted: #78909F;
+            --border: #DCECF2;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--sky-light);
+            color: var(--text-dark);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            background: var(--ocean-dark);
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .sidebar h2 {
+            color: white;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .sidebar .subtitle {
+            color: #A9D9E9;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            color: #D7EAF1;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar nav a:hover {
+            background: rgba(85, 180, 212, 0.15);
+            color: white;
+        }
+
+        .sidebar nav a.active {
+            background: var(--ocean);
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 22px;
+            min-width: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        /* Main Content */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: var(--ocean-dark);
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .view-badge {
+            background: #D9F0F8;
+            color: var(--ocean);
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--sky);
+            box-shadow: 0 3px 12px rgba(18, 59, 93, 0.05);
+        }
+
+        .info-card h3 {
+            color: var(--ocean-dark);
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            margin-top: 7px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Search */
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px rgba(18, 59, 93, 0.04);
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--sky);
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            background: var(--ocean);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: var(--ocean-dark);
+        }
+
+        .clear-btn {
+            padding: 12px 18px;
+            background: var(--sky-light);
+            color: var(--ocean-dark);
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        /* Table */
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px rgba(18, 59, 93, 0.05);
+        }
+
+        .table-container h2 {
+            margin-bottom: 20px;
+            color: var(--ocean-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--sky-light);
+            color: var(--ocean-dark);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .progress {
+            background: #D9F0F8;
+            color: #176B87;
+        }
+
+        .completed {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input,
+            .search-box button,
+            .clear-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>🦷 Dental Factory</h2>
+        <p class="subtitle">SUPER ADMIN PANEL</p>
+
+        <nav>
+            <a href="/">
+                <span class="menu-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="/job_tracking" class="active">
+                <span class="menu-icon">☷</span>
+                Job Tracking
+            </a>
+
+            <a href="/billing">
+                <span class="menu-icon">₹</span>
+                Billing
+            </a>
+
+            <a href="/reports">
+                <span class="menu-icon">▤</span>
+                Reports
+            </a>
+
+            <a href="/settings">
+                <span class="menu-icon">⚙</span>
+                Settings
+            </a>
+
+            <a href="/logout">
+                <span class="menu-icon">↪</span>
+                Logout
+            </a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div>
+                <h1>Job Tracking Overview</h1>
+                <p>Monitor all factory jobs and their current status.</p>
+            </div>
+
+            <span class="view-badge">VIEW ONLY ACCESS</span>
+        </div>
+
+        <div class="info-card">
+            <h3>Super Admin Monitoring</h3>
+            <p>
+                You can view and search all job records.
+                Adding, editing and deleting jobs are not available here.
+            </p>
+        </div>
+
+        <form method="GET"
+              action="/job_tracking"
+              class="search-box">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search patient, dentist, job type or status"
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">Search</button>
+
+            <a href="/job_tracking" class="clear-btn">Clear</a>
+
+        </form>
+
+        <div class="table-container">
+
+            <h2>All Job Records</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Job ID</th>
+                        <th>Patient</th>
+                        <th>Dentist</th>
+                        <th>Job Type</th>
+                        <th>Order Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for job in jobs %}
+
+                    <tr>
+                        <td>{{ job[0] }}</td>
+                        <td>{{ job[1] }}</td>
+                        <td>{{ job[2] }}</td>
+                        <td>{{ job[3] }}</td>
+                        <td>{{ job[4] }}</td>
+                        <td>{{ job[5] }}</td>
+
+                        <td>
+                            {% if job[6] == "Pending" %}
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            {% elif job[6] == "In Progress" %}
+                                <span class="status progress">
+                                    In Progress
+                                </span>
+
+                            {% elif job[6] == "Completed" %}
+                                <span class="status completed">
+                                    Completed
+                                </span>
+
+                            {% else %}
+                                {{ job[6] }}
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" style="text-align:center;">
+                            No jobs found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
