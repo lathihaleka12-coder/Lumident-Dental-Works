@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #F5F3FF;
+            color: #35245B;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            background: #35245B;
+            padding: 30px 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            margin-bottom: 25px;
+        }
+
+        .brand h2 {
+            font-size: 22px;
+        }
+
+        .brand p {
+            color: #D9CCF2;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .menu-title {
+            color: #C7B5E8;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            margin: 20px 12px 12px;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #F0EAFB;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #6741A5;
+            color: white;
+        }
+
+        .logout {
+            margin-top: 35px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 20px;
+        }
+
+        .logout a {
+            color: #FFCACA !important;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 32px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            color: #35245B;
+        }
+
+        .topbar p {
+            color: #817494;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .employee-label {
+            background: #E9E0F7;
+            color: #4A327A;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            background: linear-gradient(120deg, #35245B, #6741A5);
+            color: white;
+            padding: 30px;
+            border-radius: 13px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(53,36,91,0.12);
+        }
+
+        .welcome h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #E7DDF8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* SECTION TITLES */
+
+        .section-title {
+            font-size: 19px;
+            color: #35245B;
+            margin-bottom: 17px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 11px;
+            border: 1px solid #E5DDF2;
+            box-shadow: 0 3px 12px rgba(53,36,91,0.04);
+        }
+
+        .card p {
+            color: #817494;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .card h2 {
+            font-size: 29px;
+            color: #35245B;
+        }
+
+        .card small {
+            display: block;
+            margin-top: 7px;
+            color: #9A8DB0;
+            font-size: 12px;
+        }
+
+        /* RESPONSIBILITIES */
+
+        .info {
+            background: white;
+            padding: 24px;
+            border-radius: 11px;
+            border: 1px solid #E5DDF2;
+            box-shadow: 0 3px 12px rgba(53,36,91,0.04);
+        }
+
+        .info p {
+            color: #655779;
+            font-size: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #EEE8F7;
+            line-height: 1.5;
+        }
+
+        .info p:last-child {
+            border-bottom: none;
+        }
+
+        .info span {
+            color: #6741A5;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        /* QUICK ACCESS */
+
+        .quick-access {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .quick-card {
+            background: white;
+            padding: 23px;
+            border-radius: 11px;
+            border: 1px solid #E5DDF2;
+            text-decoration: none;
+            color: #35245B;
+            transition: 0.2s;
+        }
+
+        .quick-card:hover {
+            border-color: #6741A5;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 14px rgba(53,36,91,0.08);
+        }
+
+        .quick-card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .quick-card p {
+            font-size: 13px;
+            color: #817494;
+            line-height: 1.5;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+            }
+
+            .main {
+                padding: 24px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+                padding-bottom: 15px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .sidebar nav a {
+                margin: 0;
+                padding: 11px;
+            }
+
+            .menu-title,
+            .logout {
+                display: none;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-access {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 22px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .sidebar nav {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>🦷 Lumident</h2>
+            <p>Dental Works Management</p>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+
+            <a href="/employee_dashboard" class="active">
+                ▦ Dashboard
+            </a>
+
+            <a href="/employee_jobs">
+                ▣ My Assigned Jobs
+            </a>
+
+            <a href="/employee_profile">
+                ◉ My Profile
+            </a>
+
+            <div class="logout">
+                <a href="/logout">
+                    ⇥ Logout
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Employee Dashboard</h1>
+                <p>View your assigned work and production progress.</p>
+            </div>
+
+            <div class="employee-label">
+                Employee
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <h2>
+                Welcome, {{ session.get('username', 'Employee') }}!
+            </h2>
+
+            <p>
+                Welcome to your Lumident Dental Works employee workspace.
+                Manage your assigned jobs and keep your work progress updated.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <h2 class="section-title">My Work Overview</h2>
+
+        <div class="stats">
+
+            <div class="card">
+                <p>Assigned Jobs</p>
+                <h2>{{ assigned_jobs|default(0) }}</h2>
+                <small>Total jobs assigned to you</small>
+            </div>
+
+            <div class="card">
+                <p>Pending Work</p>
+                <h2>{{ pending_jobs|default(0) }}</h2>
+                <small>Jobs waiting for completion</small>
+            </div>
+
+            <div class="card">
+                <p>Completed Work</p>
+                <h2>{{ completed_jobs|default(0) }}</h2>
+                <small>Jobs completed by you</small>
+            </div>
+
+        </div>
+
+
+        <!-- RESPONSIBILITIES -->
+
+        <h2 class="section-title">My Responsibilities</h2>
+
+        <div class="info">
+
+            <p>
+                <span>✓</span>
+                View jobs assigned by the Administrator.
+            </p>
+
+            <p>
+                <span>✓</span>
+                Check patient and job details.
+            </p>
+
+            <p>
+                <span>✓</span>
+                Update production stage and work status.
+            </p>
+
+            <p>
+                <span>✓</span>
+                Complete assigned tasks within the due date.
+            </p>
+
+            <p>
+                <span>✓</span>
+                Upload proof photo before final submission.
+            </p>
+
+        </div>
+
+
+        <!-- QUICK ACCESS -->
+
+        <h2 class="section-title" style="margin-top:28px;">
+            Quick Access
+        </h2>
+
+        <div class="quick-access">
+
+            <a href="/employee_jobs" class="quick-card">
+                <h3>▣ My Assigned Jobs</h3>
+                <p>
+                    View your assigned factory jobs and their details.
+                </p>
+            </a>
+
+            <a href="/employee_jobs" class="quick-card">
+                <h3>⚙ Update Work Progress</h3>
+                <p>
+                    Open your assigned jobs to update production status
+                    and submit final proof photo.
+                </p>
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

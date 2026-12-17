@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Production Management | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F4F0FA;
+            color: #302744;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #35245B;
+            color: white;
+            padding: 25px 18px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 12px;
+            color: #D5C7EC;
+            margin-bottom: 35px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #B9A8D4;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #E9E1F5;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #6741A5;
+            color: white;
+        }
+
+        .logout {
+            margin-top: 35px;
+            background: #4A326F;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            width: calc(100% - 250px);
+            min-width: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            color: #35245B;
+        }
+
+        .header p {
+            color: #817693;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .admin-badge {
+            background: #E7DDF5;
+            color: #6741A5;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* SUMMARY CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(53, 36, 91, 0.06);
+            border-left: 4px solid #6741A5;
+        }
+
+        .stat-card p {
+            color: #817693;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 28px;
+            color: #35245B;
+        }
+
+        .stat-card.pending {
+            border-left-color: #E6A23C;
+        }
+
+        .stat-card.progress {
+            border-left-color: #5B9BD5;
+        }
+
+        .stat-card.completed {
+            border-left-color: #36A477;
+        }
+
+        /* PRODUCTION SECTION */
+
+        .section {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(53, 36, 91, 0.06);
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            color: #35245B;
+            font-size: 19px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input,
+        select {
+            padding: 11px 13px;
+            border: 1px solid #DDD4EA;
+            border-radius: 7px;
+            outline: none;
+            font-size: 13px;
+            background: white;
+            color: #302744;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #6741A5;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th {
+            background: #F4F0FA;
+            color: #6741A5;
+            text-align: left;
+            padding: 14px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #EEE9F4;
+            font-size: 13px;
+            color: #514766;
+        }
+
+        tr:hover td {
+            background: #FCFAFF;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #FFF1D6;
+            color: #B7791F;
+        }
+
+        .in-progress {
+            background: #E2F0FC;
+            color: #2874A6;
+        }
+
+        .completed {
+            background: #DDF5E9;
+            color: #21865B;
+        }
+
+        /* PROOF PHOTO */
+
+        .proof-btn {
+            display: inline-block;
+            padding: 7px 11px;
+            background: #6741A5;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 11px;
+        }
+
+        .proof-btn:hover {
+            background: #35245B;
+        }
+
+        .no-proof {
+            color: #A39AAD;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #9289A0;
+        }
+
+        /* PROGRESS */
+
+        .progress-bar {
+            width: 100px;
+            height: 8px;
+            background: #EDE7F5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #6741A5;
+            border-radius: 10px;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 11px;
+            color: #817693;
+            margin-top: 5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 3px;
+                padding: 10px;
+            }
+
+            .sidebar-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .logout {
+                margin-top: 5px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-card h2 {
+                font-size: 23px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .filters input,
+            .filters select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ADMIN SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">🦷 Lumident</div>
+
+        <p class="sidebar-subtitle">
+            Dental Works Management
+        </p>
+
+        <div class="menu-title">Main Menu</div>
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            ▦ Dashboard
+        </a>
+
+        <a href="{{ url_for('patients') }}">
+            ♙ Patients
+        </a>
+
+        <a href="{{ url_for('dentists') }}">
+            ♙ Dentists
+        </a>
+
+        <a href="{{ url_for('employees') }}">
+            ♙ Employees
+        </a>
+
+        <a href="{{ url_for('admin_jobs') }}">
+            ▣ Job Management
+        </a>
+
+        <a href="{{ url_for('admin_production') }}" class="active">
+            ⚙ Production
+        </a>
+
+        <a href="{{ url_for('billing') }}">
+            ▤ Billing
+        </a>
+
+        <a href="{{ url_for('admin_profile') }}">
+            ◉ My Profile
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            ↪ Logout
+        </a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="header">
+
+            <div>
+                <h1>Production Management</h1>
+
+                <p>
+                    Monitor employee production progress and job completion.
+                </p>
+            </div>
+
+            <span class="admin-badge">
+                Admin Panel
+            </span>
+
+        </div>
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Production Jobs</p>
+                <h2>{{ total_production }}</h2>
+            </div>
+
+            <div class="stat-card pending">
+                <p>Pending</p>
+                <h2>{{ pending_production }}</h2>
+            </div>
+
+            <div class="stat-card progress">
+                <p>In Progress</p>
+                <h2>{{ in_progress_production }}</h2>
+            </div>
+
+            <div class="stat-card completed">
+                <p>Completed</p>
+                <h2>{{ completed_production }}</h2>
+            </div>
+
+        </div>
+
+        <!-- PRODUCTION DETAILS -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <h2>Production Details</h2>
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search job or employee..."
+                        onkeyup="filterTable()"
+                    >
+
+                    <select
+                        id="statusFilter"
+                        onchange="filterTable()"
+                    >
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="in progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="productionTable">
+
+                    <thead>
+                        <tr>
+                            <th>Production ID</th>
+                            <th>Job ID</th>
+                            <th>Patient</th>
+                            <th>Job Type</th>
+                            <th>Technician</th>
+                            <th>Stage</th>
+                            <th>Start Date</th>
+                            <th>Status</th>
+                            <th>Progress</th>
+                            <th>Proof Photo</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for production in productions %}
+
+                        {% set current_status = production[7]|default('Pending', true)|lower %}
+
+                        <tr>
+
+                            <td>#{{ production[0] }}</td>
+                            <td>#{{ production[1] }}</td>
+                            <td>{{ production[2] or 'N/A' }}</td>
+                            <td>{{ production[3] or 'N/A' }}</td>
+                            <td>{{ production[4] or 'Not Assigned' }}</td>
+                            <td>{{ production[5] or 'N/A' }}</td>
+                            <td>{{ production[6] or 'N/A' }}</td>
+
+                            <td>
+
+                                {% if current_status == 'completed' %}
+
+                                    <span class="status completed">
+                                        Completed
+                                    </span>
+
+                                {% elif current_status == 'in progress' %}
+
+                                    <span class="status in-progress">
+                                        In Progress
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if current_status == 'completed' %}
+                                    {% set progress = 100 %}
+                                {% elif current_status == 'in progress' %}
+                                    {% set progress = 50 %}
+                                {% else %}
+                                    {% set progress = 0 %}
+                                {% endif %}
+
+                                <div class="progress-bar">
+
+                                    <div
+                                        class="progress-fill"
+                                        data-progress="{{ progress }}"
+                                    ></div>
+
+                                </div>
+
+                                <div class="progress-text">
+                                    {{ progress }}%
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                {% if production[8] %}
+
+                                    <a
+                                        href="{{ url_for('static', filename=production[8]) }}"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="proof-btn"
+                                    >
+                                        View Photo
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="no-proof">
+                                        Not Uploaded
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="10" class="empty">
+                                No production records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- SEARCH AND FILTER -->
+
+<script>
+
+    function filterTable() {
+
+        const searchValue =
+            document.getElementById("searchInput").value.toLowerCase();
+
+        const statusValue =
+            document.getElementById("statusFilter").value.toLowerCase();
+
+        const rows =
+            document.querySelectorAll("#productionTable tbody tr");
+
+        rows.forEach(function(row) {
+
+            if (row.cells.length < 10) {
+                return;
+            }
+
+            const rowText = row.innerText.toLowerCase();
+
+            const rowStatus =
+                row.cells[7].innerText.toLowerCase().trim();
+
+            const matchesSearch =
+                rowText.includes(searchValue);
+
+            const matchesStatus =
+                statusValue === "" || rowStatus === statusValue;
+
+            row.style.display =
+                matchesSearch && matchesStatus ? "" : "none";
+
+        });
+
+    }
+
+    // PROGRESS BAR
+
+    document.querySelectorAll(".progress-fill").forEach(function(bar) {
+
+        const progress =
+            parseFloat(bar.dataset.progress) || 0;
+
+        bar.style.width =
+            Math.max(0, Math.min(100, progress)) + "%";
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Super Admin</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        :root {
+            --ocean-dark: #123B5D;
+            --ocean: #176B87;
+            --sky: #55B4D4;
+            --sky-light: #EAF6FA;
+            --text-dark: #193B50;
+            --text-muted: #78909F;
+            --border: #DCECF2;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--sky-light);
+            font-family: Arial, sans-serif;
+            color: var(--text-dark);
+        }
+
+        .sa-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sa-sidebar {
+            width: 255px;
+            min-height: 100vh;
+            background: var(--ocean-dark);
+            color: white;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sa-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 30px;
+        }
+
+        .sa-brand-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--ocean);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .sa-brand h2 {
+            font-size: 17px;
+            margin: 0 0 5px;
+            color: white;
+        }
+
+        .sa-brand p {
+            color: #A9D9E9;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .sa-menu-title {
+            color: #8FAFBE;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 15px 12px 10px;
+        }
+
+        .sa-sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .sa-sidebar nav a,
+        .sa-logout {
+            color: #D7EAF1;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            transition: 0.2s;
+        }
+
+        .sa-sidebar nav a:hover {
+            background: rgba(85, 180, 212, 0.15);
+            color: white;
+        }
+
+        .sa-sidebar nav a.active {
+            background: var(--ocean);
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 22px;
+            min-width: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        .sa-sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+            border-top: 1px solid #294F67;
+        }
+
+        .sa-logout:hover {
+            background: #803E45;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .sa-main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px 35px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            color: var(--ocean-dark);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* SETTINGS CARD */
+
+        .settings-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            max-width: 750px;
+            box-shadow: 0 3px 12px rgba(18,59,93,0.05);
+            border-top: 4px solid var(--sky);
+        }
+
+        .settings-card h2 {
+            color: var(--ocean-dark);
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        .settings-form label {
+            display: block;
+            margin: 17px 0 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .settings-form input,
+        .settings-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            font-family: Arial, sans-serif;
+            color: var(--text-dark);
+        }
+
+        .settings-form input:focus,
+        .settings-form textarea:focus {
+            border-color: var(--sky);
+        }
+
+        .settings-form textarea {
+            resize: vertical;
+        }
+
+        .save-btn {
+            margin-top: 22px;
+            padding: 12px 24px;
+            background: var(--ocean);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: var(--ocean-dark);
+        }
+
+        .success-message {
+            background: #DCFCE7;
+            color: #15803D;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 750px) {
+            .sa-layout {
+                display: block;
+            }
+
+            .sa-sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .sa-sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sa-menu-title {
+                padding-left: 5px;
+            }
+
+            .sa-sidebar-bottom {
+                margin-top: 15px;
+            }
+
+            .sa-main {
+                padding: 20px 15px;
+            }
+
+            .settings-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sa-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sa-sidebar">
+
+        <div class="sa-brand">
+
+            <div class="sa-brand-icon">🦷</div>
+
+            <div>
+                <h2>Dental Factory</h2>
+                <p>SUPER ADMIN PANEL</p>
+            </div>
+
+        </div>
+
+        <div class="sa-menu-title">MAIN MENU</div>
+
+        <nav>
+
+            <a href="/">
+                <span class="menu-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="/job_tracking">
+                <span class="menu-icon">☷</span>
+                Job Tracking
+            </a>
+
+            <a href="/billing">
+                <span class="menu-icon">₹</span>
+                Billing
+            </a>
+
+            <a href="/reports">
+                <span class="menu-icon">▤</span>
+                Reports
+            </a>
+
+            <a href="/settings" class="active">
+                <span class="menu-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sa-sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}" class="sa-logout">
+                <span class="menu-icon">↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="sa-main">
+
+        <div class="page-header">
+            <h1>Settings</h1>
+            <p>Manage your Dental Factory information.</p>
+        </div>
+
+        <div class="settings-card">
+
+            <h2>Factory Information</h2>
+
+            {% if saved %}
+
+                <div class="success-message">
+                    Settings updated successfully!
+                </div>
+
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('settings') }}"
+                  class="settings-form">
+
+                <label>Clinic Name</label>
+
+                <input type="text"
+                       name="clinic_name"
+                       value="{{ settings.get('clinic_name', '') }}"
+                       required>
+
+                <label>Phone Number</label>
+
+                <input type="text"
+                       name="phone"
+                       value="{{ settings.get('phone', '') }}">
+
+                <label>Email</label>
+
+                <input type="email"
+                       name="email"
+                       value="{{ settings.get('email', '') }}">
+
+                <label>Address</label>
+
+                <textarea name="address"
+                          rows="4">{{ settings.get('address', '') }}</textarea>
+
+                <button type="submit" class="save-btn">
+                    Save Settings
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

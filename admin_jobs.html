@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Management | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F4F0FA;
+            color: #302744;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            min-width: 255px;
+            min-height: 100vh;
+            background: #35245B;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            margin-bottom: 25px;
+        }
+
+        .brand h2 {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .brand p {
+            color: #D9CCF2;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .menu-title {
+            color: #BCA9DF;
+            font-size: 11px;
+            letter-spacing: 1.3px;
+            margin: 20px 12px 12px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            color: #E8E0F5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar nav a:hover {
+            background: rgba(255,255,255,0.10);
+            color: white;
+        }
+
+        .sidebar nav a.active {
+            background: #6741A5;
+            color: white;
+            font-weight: bold;
+        }
+
+        .menu-icon {
+            width: 22px;
+            min-width: 22px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar nav a.logout {
+            color: #FFCACA;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            border-radius: 0;
+            padding-top: 18px;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            color: #35245B;
+            font-weight: 700;
+        }
+
+        .topbar p {
+            color: #81758F;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .admin-label {
+            background: #E9DFF8;
+            color: #6741A5;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* SUMMARY */
+
+        .summary-card {
+            background: white;
+            padding: 22px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #E9E1F3;
+            box-shadow: 0 3px 12px rgba(53,36,91,0.04);
+        }
+
+        .summary-card h3 {
+            font-size: 15px;
+            color: #81758F;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .summary-card p {
+            color: #493B60;
+            font-size: 14px;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #E9E1F3;
+            box-shadow: 0 3px 12px rgba(53,36,91,0.04);
+            overflow-x: auto;
+        }
+
+        .table-heading {
+            margin-bottom: 22px;
+        }
+
+        .table-heading h2 {
+            font-size: 18px;
+            color: #35245B;
+            margin-bottom: 6px;
+        }
+
+        .table-heading p {
+            color: #9387A2;
+            font-size: 13px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #F4F0FA;
+            color: #6741A5;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 16px 13px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 13px;
+            border-bottom: 1px solid #EEE8F5;
+            font-size: 13px;
+            color: #493B60;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #FAF8FD;
+        }
+
+        .job-id {
+            color: #6741A5;
+            font-weight: 700;
+        }
+
+        .patient-name {
+            color: #35245B;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #FFF4DC;
+            color: #B7791F;
+        }
+
+        .in-progress {
+            background: #E9DFF8;
+            color: #6741A5;
+        }
+
+        .completed {
+            background: #E0F5EB;
+            color: #218653;
+        }
+
+        /* ASSIGNMENT FORM */
+
+        .assign-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        select {
+            width: 145px;
+            padding: 9px 10px;
+            border: 1px solid #DED5EB;
+            border-radius: 7px;
+            background: white;
+            color: #493B60;
+            font-size: 12px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #6741A5;
+            box-shadow: 0 0 0 2px rgba(103,65,165,0.1);
+        }
+
+        button {
+            padding: 9px 13px;
+            background: #6741A5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #503181;
+        }
+
+        .assigned {
+            display: inline-block;
+            margin-top: 8px;
+            color: #218653;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .unassigned {
+            display: inline-block;
+            margin-top: 8px;
+            color: #B7791F;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #9387A2;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+                padding: 25px 15px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+
+            .sidebar nav a {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .menu-title {
+                margin: 12px 10px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .sidebar nav a {
+                margin: 0;
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            .sidebar nav a.logout {
+                margin-top: 0;
+                border-top: none;
+                padding-top: 11px;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .table-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>🦷 Lumident</h2>
+            <p>Dental Works Management</p>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="{{ 'active' if request.path == '/admin_dashboard' else '' }}">
+                <span class="menu-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('patients') }}"
+               class="{{ 'active' if request.path.startswith('/patients') or request.path.startswith('/edit_patient') else '' }}">
+                <span class="menu-icon">♙</span>
+                Patients
+            </a>
+
+            <a href="{{ url_for('dentists') }}"
+               class="{{ 'active' if request.path.startswith('/dentists') or request.path.startswith('/edit_dentist') else '' }}">
+                <span class="menu-icon">⚕</span>
+                Dentists
+            </a>
+
+            <a href="{{ url_for('employees') }}"
+               class="{{ 'active' if request.path.startswith('/employees') or request.path.startswith('/create_employee') else '' }}">
+                <span class="menu-icon">♙</span>
+                Employees
+            </a>
+
+            <a href="{{ url_for('admin_jobs') }}"
+               class="{{ 'active' if request.path.startswith('/admin_jobs') else '' }}">
+                <span class="menu-icon">▤</span>
+                Job Management
+            </a>
+
+            <a href="{{ url_for('admin_production') }}"
+               class="{{ 'active' if request.path.startswith('/admin_production') else '' }}">
+                <span class="menu-icon">⚙</span>
+                Production
+            </a>
+
+            <a href="{{ url_for('billing') }}"
+               class="{{ 'active' if request.path.startswith('/billing') or request.path.startswith('/edit_bill') else '' }}">
+                <span class="menu-icon">₹</span>
+                Billing
+            </a>
+
+            <a href="{{ url_for('admin_profile') }}"
+               class="{{ 'active' if request.path == '/admin_profile' else '' }}">
+                <span class="menu-icon">◉</span>
+                My Profile
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                <span class="menu-icon">⇥</span>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Job Management</h1>
+                <p>Manage and distribute factory jobs to employees.</p>
+            </div>
+
+            <div class="admin-label">
+                Administrator
+            </div>
+
+        </div>
+
+        <!-- SUMMARY -->
+
+        <div class="summary-card">
+
+            <h3>Job Management</h3>
+
+            <p>
+                Select an employee for each existing factory job and click Assign to save the assignment.
+            </p>
+
+        </div>
+
+        <!-- JOB TABLE -->
+
+        <div class="table-container">
+
+            <div class="table-heading">
+                <h2>Factory Job List</h2>
+                <p>View job details and manage employee assignments.</p>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Job ID</th>
+                        <th>Patient</th>
+                        <th>Dentist</th>
+                        <th>Job Type</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Assign Employee</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for job in jobs %}
+
+                    <tr>
+
+                        <td class="job-id">#{{ job[0] }}</td>
+
+                        <td class="patient-name">{{ job[1] }}</td>
+
+                        <td>{{ job[2] }}</td>
+
+                        <td>{{ job[3] }}</td>
+
+                        <td>{{ job[4] }}</td>
+
+                        <td>
+                            {% if job[5] == "Completed" %}
+                                <span class="status completed">Completed</span>
+                            {% elif job[5] == "In Progress" %}
+                                <span class="status in-progress">In Progress</span>
+                            {% else %}
+                                <span class="status pending">{{ job[5] }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <form method="POST"
+                                  action="{{ url_for('admin_jobs') }}"
+                                  class="assign-form">
+
+                                <input type="hidden"
+                                       name="job_id"
+                                       value="{{ job[0] }}">
+
+                                <select name="employee_id" required>
+
+                                    <option value="">Select Employee</option>
+
+                                    {% for employee in employees %}
+
+                                    <option value="{{ employee[0] }}"
+                                        {% if job[6] == employee[0] %}selected{% endif %}>
+                                        {{ employee[1] }}
+                                    </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <button type="submit">Assign</button>
+
+                            </form>
+
+                            {% if job[6] %}
+                                <span class="assigned">✓ Assigned</span>
+                            {% else %}
+                                <span class="unassigned">● Not Assigned</span>
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No factory jobs available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

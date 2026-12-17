@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Assigned Jobs | Lumident Dental Works</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #F5F3FF;
+            color: #35245B;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #35245B;
+            padding: 28px 17px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.13);
+            margin-bottom: 25px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            color: white;
+        }
+
+        .brand p {
+            color: #D9CCF2;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .menu-title {
+            color: #C7B5E8;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            margin: 20px 12px 12px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #F0EAFB;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #6741A5;
+            color: white;
+        }
+
+        .logout {
+            margin-top: 35px;
+            border-top: 1px solid rgba(255,255,255,0.13);
+            padding-top: 20px;
+        }
+
+        .logout a {
+            color: #FFCACA;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 32px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            color: #35245B;
+            margin-bottom: 7px;
+        }
+
+        .header p {
+            color: #817494;
+            font-size: 14px;
+        }
+
+        .employee-badge {
+            background: #E9E0F7;
+            color: #4A327A;
+            padding: 10px 17px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* SUMMARY CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 11px;
+            border: 1px solid #E5DDF2;
+            border-left: 4px solid #6741A5;
+            box-shadow: 0 3px 12px rgba(53,36,91,0.04);
+        }
+
+        .card.pending {
+            border-left-color: #E6A23C;
+        }
+
+        .card.completed {
+            border-left-color: #2E9D62;
+        }
+
+        .card p {
+            color: #817494;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            color: #35245B;
+            font-size: 28px;
+        }
+
+        /* JOB SECTION */
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 11px;
+            border: 1px solid #E5DDF2;
+            box-shadow: 0 3px 12px rgba(53,36,91,0.04);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            color: #35245B;
+            font-size: 19px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input,
+        select {
+            padding: 11px 13px;
+            border: 1px solid #D9CDEB;
+            border-radius: 7px;
+            outline: none;
+            font-size: 13px;
+            background: white;
+            color: #35245B;
+        }
+
+        input {
+            width: 210px;
+        }
+
+        select {
+            min-width: 145px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #6741A5;
+            box-shadow: 0 0 0 2px rgba(103,65,165,0.10);
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th {
+            background: #F0EAFB;
+            color: #6741A5;
+            padding: 15px 14px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 14px;
+            border-bottom: 1px solid #EEE8F7;
+            color: #655779;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        tbody tr:hover td {
+            background: #FAF8FE;
+        }
+
+        .job-id {
+            color: #6741A5;
+            font-weight: 700;
+        }
+
+        .patient-name {
+            color: #35245B;
+            font-weight: 600;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .pending-status {
+            background: #FFF4DC;
+            color: #B7791F;
+        }
+
+        .progress-status {
+            background: #E9E0F7;
+            color: #6741A5;
+        }
+
+        .completed-status {
+            background: #E0F5EB;
+            color: #218653;
+        }
+
+        /* PRODUCTION STAGES */
+
+        .stage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            min-width: 190px;
+        }
+
+        .stage-item {
+            background: #FAF8FE;
+            border: 1px solid #E5DDF2;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .stage-name {
+            color: #35245B;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .stage-info {
+            font-size: 11px;
+            color: #817494;
+            margin-bottom: 7px;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            background: #6741A5;
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .edit-btn:hover {
+            background: #35245B;
+        }
+
+        .no-stage {
+            color: #9185A4;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #9185A4;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            color: #9185A4;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+            }
+
+            .main {
+                padding: 24px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+                padding-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-flex;
+                padding: 10px;
+                margin: 3px;
+            }
+
+            .menu-title,
+            .logout {
+                display: none;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+
+            .filters {
+                width: 100%;
+            }
+
+            .filters input,
+            .filters select {
+                flex: 1;
+                min-width: 0;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filters input,
+            .filters select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>🦷 Lumident</h2>
+            <p>Dental Works Management</p>
+        </div>
+
+        <p class="menu-title">Employee Menu</p>
+
+        <nav>
+
+            <a href="{{ url_for('employee_dashboard') }}">
+                ▦ Dashboard
+            </a>
+
+            <a href="{{ url_for('employee_jobs') }}" class="active">
+                ▣ My Assigned Jobs
+            </a>
+
+            <!-- MY PROFILE ADDED -->
+
+            <a href="{{ url_for('employee_profile') }}">
+                ◉ My Profile
+            </a>
+
+            <div class="logout">
+                <a href="{{ url_for('logout') }}">
+                    ↪ Logout
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="header">
+
+            <div>
+                <h1>My Assigned Jobs</h1>
+                <p>View your assigned jobs and update production stages.</p>
+            </div>
+
+            <span class="employee-badge">
+                Employee Workspace
+            </span>
+
+        </div>
+
+        <!-- SUMMARY CALCULATION -->
+
+        {% set total = jobs|length %}
+        {% set pending = namespace(count=0) %}
+        {% set completed = namespace(count=0) %}
+
+        {% for job in jobs %}
+
+            {% set job_status = (job[5] or '')|lower|trim %}
+
+            {% if job_status == 'completed' %}
+                {% set completed.count = completed.count + 1 %}
+            {% elif job_status == 'pending' %}
+                {% set pending.count = pending.count + 1 %}
+            {% endif %}
+
+        {% endfor %}
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="stats">
+
+            <div class="card">
+                <p>Total Assigned Jobs</p>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="card pending">
+                <p>Pending Jobs</p>
+                <h2>{{ pending.count }}</h2>
+            </div>
+
+            <div class="card completed">
+                <p>Completed Jobs</p>
+                <h2>{{ completed.count }}</h2>
+            </div>
+
+        </div>
+
+        <!-- JOB TABLE -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <h2>Assigned Job Details</h2>
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search jobs..."
+                        onkeyup="filterJobs()"
+                    >
+
+                    <select
+                        id="statusFilter"
+                        onchange="filterJobs()"
+                    >
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="in progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="jobsTable">
+
+                    <thead>
+                        <tr>
+                            <th>Job ID</th>
+                            <th>Patient Name</th>
+                            <th>Dentist Name</th>
+                            <th>Job Type</th>
+                            <th>Due Date</th>
+                            <th>Job Status</th>
+                            <th>Production Stages / Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for job in jobs %}
+
+                        <tr class="job-row">
+
+                            <td class="job-id">
+                                #{{ job[0] }}
+                            </td>
+
+                            <td class="patient-name">
+                                {{ job[1] or '-' }}
+                            </td>
+
+                            <td>
+                                {{ job[2] or '-' }}
+                            </td>
+
+                            <td>
+                                {{ job[3] or '-' }}
+                            </td>
+
+                            <td>
+                                {{ job[4] or '-' }}
+                            </td>
+
+                            <td>
+
+                                {% set current_status = (job[5] or 'Pending')|lower|trim %}
+
+                                {% if current_status == 'completed' %}
+
+                                    <span class="status completed-status">
+                                        Completed
+                                    </span>
+
+                                {% elif current_status == 'in progress' %}
+
+                                    <span class="status progress-status">
+                                        In Progress
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status pending-status">
+                                        {{ job[5] or 'Pending' }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <div class="stage-list">
+
+                                    {% set ns = namespace(found=false) %}
+
+                                    {% for production in productions %}
+
+                                        {% if production[1] == job[0] %}
+
+                                            {% set ns.found = true %}
+
+                                            <div class="stage-item">
+
+                                                <div class="stage-name">
+                                                    {{ production[3] }}
+                                                </div>
+
+                                                <div class="stage-info">
+                                                    Technician: {{ production[2] }}
+                                                </div>
+
+                                                <div class="stage-info">
+                                                    Start Date: {{ production[4] }}
+                                                </div>
+
+                                                {% if (production[5] or '')|lower == 'completed' %}
+
+                                                    <span class="status completed-status">
+                                                        Completed
+                                                    </span>
+
+                                                {% elif (production[5] or '')|lower == 'in progress' %}
+
+                                                    <span class="status progress-status">
+                                                        In Progress
+                                                    </span>
+
+                                                {% else %}
+
+                                                    <span class="status pending-status">
+                                                        {{ production[5] or 'Pending' }}
+                                                    </span>
+
+                                                {% endif %}
+
+                                                <div>
+    <a
+        href="{{ url_for('employee_production') }}"
+        class="edit-btn">
+        ✎ Update Stage
+    </a>
+</div>
+
+                                            </div>
+
+                                        {% endif %}
+
+                                    {% endfor %}
+
+                                    {% if not ns.found %}
+
+                                        <span class="no-stage">
+                                            No production stages assigned yet.
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="empty">
+                                <div style="font-size:30px; margin-bottom:10px;">
+                                    📋
+                                </div>
+
+                                <strong>No Assigned Jobs</strong>
+
+                                <p style="margin-top:8px;">
+                                    You don't have any jobs assigned yet.
+                                </p>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <div class="no-results" id="noResults">
+                    No matching jobs found.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- SEARCH AND STATUS FILTER -->
+
+<script>
+function filterJobs() {
+
+    const searchInput = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const statusFilter = document
+        .getElementById("statusFilter")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const rows = document.querySelectorAll(".job-row");
+
+    let visibleCount = 0;
+
+    rows.forEach(function(row) {
+
+        const rowText = row.innerText.toLowerCase();
+
+        const statusCell = row.cells[5];
+
+        const rowStatus = statusCell
+            ? statusCell.innerText.toLowerCase().trim()
+            : "";
+
+        const matchesSearch = rowText.includes(searchInput);
+
+        const matchesStatus =
+            statusFilter === "" ||
+            rowStatus.includes(statusFilter);
+
+        if (matchesSearch && matchesStatus) {
+            row.style.display = "";
+            visibleCount++;
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+
+    const noResults = document.getElementById("noResults");
+
+    noResults.style.display =
+        rows.length > 0 && visibleCount === 0
+            ? "block"
+            : "none";
+}
+</script>
+
+</body>
+</html>

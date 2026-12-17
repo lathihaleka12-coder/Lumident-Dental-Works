@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile | Dental Factory</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #172b4d;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        .header h2 {
+            font-size: 22px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 18px;
+            background: #dcefeb;
+            color: #087f8c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .profile-card h2 {
+            color: #172b4d;
+            margin-bottom: 8px;
+        }
+
+        .role {
+            color: #087f8c;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            text-align: left;
+            border-top: 1px solid #e9eef5;
+            padding-top: 20px;
+        }
+
+        .detail-row {
+            padding: 15px 5px;
+            border-bottom: 1px solid #e9eef5;
+        }
+
+        .detail-row span {
+            display: block;
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail-row strong {
+            color: #263445;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .buttons a {
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back {
+            background: #087f8c;
+            color: white;
+        }
+
+        .logout {
+            background: #172b4d;
+            color: white;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 25px auto;
+            }
+
+            .profile-card {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h2>🦷 Dental Factory</h2>
+    </header>
+
+    <main class="container">
+
+        <section class="profile-card">
+
+            <div class="avatar">
+                {{ admin[0][0]|upper }}
+            </div>
+
+            <h2>{{ admin[0] }}</h2>
+
+            <div class="role">Branch Admin</div>
+
+            <div class="details">
+
+                <div class="detail-row">
+                    <span>Username</span>
+                    <strong>{{ admin[0] }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Email Address</span>
+                    <strong>{{ admin[1] or 'Not provided' }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Account Role</span>
+                    <strong>{{ admin[2]|replace('_', ' ')|title }}</strong>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+                <a href="/admin_dashboard" class="back">
+                    Back to Dashboard
+                </a>
+
+                <a href="/logout" class="logout">
+                    Logout
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
