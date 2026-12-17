@@ -3,3 +3,4 @@ gunicorn
 openpyxl
 reportlab
 psycopg2-binary
+python-dotenv
